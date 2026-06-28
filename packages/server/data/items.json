@@ -8376,6 +8376,48 @@
         "stackable": true,
         "description": "A special token that can be exchanged for special stuff at a special store somewhere special."
     },
+    "farmcoin": {
+        "type": "object",
+        "name": "Farm Coin",
+        "spriteName": "token",
+        "stackable": true,
+        "description": "A coin obtained in farm areas."
+    },
+    "weaponfragment": {
+        "type": "object",
+        "name": "Weapon Fragment",
+        "spriteName": "shardt1",
+        "stackable": true,
+        "description": "A fragment used to exchange or craft farm weapons."
+    },
+    "armorfragment": {
+        "type": "object",
+        "name": "Armor Fragment",
+        "spriteName": "mineral",
+        "stackable": true,
+        "description": "A fragment used to exchange or craft farm armours."
+    },
+    "jewelfragment": {
+        "type": "object",
+        "name": "Jewel Fragment",
+        "spriteName": "rubygem",
+        "stackable": true,
+        "description": "A fragment used to exchange or craft jewels and accessories."
+    },
+    "bosscoin": {
+        "type": "object",
+        "name": "Boss Coin",
+        "spriteName": "gold",
+        "stackable": true,
+        "description": "A coin obtained from bosses."
+    },
+    "starterbox": {
+        "type": "object",
+        "name": "Starter Box",
+        "spriteName": "token",
+        "stackable": true,
+        "description": "An initial box reserved for future rewards."
+    },
     "banana": {
         "type": "object",
         "name": "Banana",
