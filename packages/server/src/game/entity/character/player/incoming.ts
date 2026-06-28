@@ -7,7 +7,12 @@ import Utils from '@kaetram/common/util/utils';
 import Filter from '@kaetram/common/util/filter';
 import Creator from '@kaetram/common/database/mongodb/creator';
 import Item from '../../objects/item';
-import { normalizeCombatClass, type CombatClass } from '@kaetram/common/types/combat-class';
+import { normalizeCombatClass } from '@kaetram/common/types/combat-class';
+import {
+    StartingClassAbilities,
+    getStartingClassEquipment,
+    getSupportedClassAbilityLevel
+} from '@kaetram/common/types/class-progression';
 import { SpawnPacket, HandshakePacket as Handshake } from '@kaetram/common/network/impl';
 import { Opcodes, Packets } from '@kaetram/common/network';
 
@@ -40,28 +45,6 @@ import type {
     LootBagPacket
 } from '@kaetram/common/types/messages/incoming';
 import type { QuestPacketData } from '@kaetram/common/network/impl/quest';
-
-const StartingClassEquipment: Record<
-    CombatClass,
-    { weapon: string; chestplate: string; arrows?: { key: string; count: number } }
-> = {
-    warrior: {
-        weapon: 'coppersword',
-        chestplate: 'copperchestplate'
-    },
-    mage: {
-        weapon: 'aquastaff',
-        chestplate: 'bluemysticchest'
-    },
-    archer: {
-        weapon: 'woodenbow',
-        chestplate: 'leatherchest',
-        arrows: {
-            key: 'arrow',
-            count: 500
-        }
-    }
-};
 
 export default class Incoming {
     private world: World;
@@ -230,6 +213,7 @@ export default class Incoming {
             if (opcode === Opcodes.Login.Register) {
                 this.player.combatClass = normalizeCombatClass(combatClass);
                 this.equipStartingClassGear();
+                this.grantStartingClassAbilities();
             }
 
             // Reject connection if player is already logged in.
@@ -277,7 +261,7 @@ export default class Incoming {
      */
 
     private equipStartingClassGear(): void {
-        let gear = StartingClassEquipment[this.player.combatClass],
+        let gear = getStartingClassEquipment(this.player.combatClass),
             weapon = new Item(gear.weapon, -1, -1, true, 1),
             chestplate = new Item(gear.chestplate, -1, -1, true, 1);
 
@@ -290,6 +274,17 @@ export default class Incoming {
             this.player.equipment
                 .getArrows()
                 .update(new Item(gear.arrows.key, -1, -1, true, gear.arrows.count));
+    }
+
+    /**
+     * Grants starting abilities only during character registration.
+     */
+
+    private grantStartingClassAbilities(): void {
+        let level = getSupportedClassAbilityLevel(this.player.level);
+
+        for (let ability of StartingClassAbilities[this.player.combatClass])
+            this.player.abilities.add(ability.key, level, ability.quickSlot);
     }
 
     private handleReady(data: ReadyPacket): void {

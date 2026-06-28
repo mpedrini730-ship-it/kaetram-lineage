@@ -20,6 +20,7 @@ import Utils from '@kaetram/common/util/utils';
 import log from '@kaetram/common/util/log';
 import config from '@kaetram/common/config';
 import { normalizeCombatClass } from '@kaetram/common/types/combat-class';
+import { getClassBalance, getMovementDelayMultiplier } from '@kaetram/common/types/class-progression';
 import { PacketType } from '@kaetram/common/network/modules';
 import { Opcodes, Modules } from '@kaetram/common/network';
 import { Team } from '@kaetram/common/api/minigame';
@@ -1465,6 +1466,8 @@ export default class Player extends Character {
         )
             speed = Math.floor(speed * 1.25);
 
+        speed = Math.floor(speed * getMovementDelayMultiplier(this.combatClass));
+
         // Halve speed if the player is cheating.
         if (this.isCheater()) speed = Math.floor(speed * 2);
 
@@ -2580,7 +2583,7 @@ export default class Player extends Character {
         // Shared attack style defensive boosts defence by 4%.
         if (this.getAttackStyle() === Modules.AttackStyle.Shared) reduction -= 0.04;
 
-        return reduction;
+        return reduction * getClassBalance(this.combatClass).damageTakenMultiplier;
     }
 
     /**
