@@ -25,7 +25,7 @@ export default class Achievements extends Menu {
     private regions: string[] = [];
 
     public constructor(private player: Player) {
-        super('#achievements', '#close-achievements', '#achievements-button');
+        super('#achievements', '#close-achievements');
 
         this.tabArrowLeft.addEventListener('click', this.handleTabArrowLeft.bind(this));
         this.tabArrowRight.addEventListener('click', this.handleTabArrowRight.bind(this));

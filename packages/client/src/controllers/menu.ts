@@ -21,6 +21,7 @@ import LootBag from '../menu/lootbag';
 import Welcome from '../menu/welcome';
 import Quest from '../menu/quest';
 import QuickSlots from '../menu/quickslots';
+import ClassSkills from '../menu/classskills';
 
 import { Modules, Opcodes, Packets } from '@kaetram/common/network';
 
@@ -51,6 +52,7 @@ export default class MenuController {
     private welcome: Welcome;
     private quest: Quest;
     private quickSlots: QuickSlots;
+    private classSkills: ClassSkills;
 
     public header: Header;
 
@@ -78,6 +80,7 @@ export default class MenuController {
         this.welcome = new Welcome(game);
         this.quest = new Quest(game.player);
         this.quickSlots = new QuickSlots(game.player);
+        this.classSkills = new ClassSkills(game.player);
 
         this.menus = {
             inventory: this.inventory,
@@ -99,7 +102,8 @@ export default class MenuController {
             crafting: this.crafting,
             lootBag: this.lootBag,
             welcome: this.welcome,
-            quest: this.quest
+            quest: this.quest,
+            classSkills: this.classSkills
         };
 
         this.inventory.onSelect(this.handleInventorySelect.bind(this));

@@ -95,8 +95,8 @@
 
         <ul id="buttons">
             <li><div id="inventory-button"></div></li>
-            <li><div id="achievements-button"></div></li>
-            <li><div id="quests-button"></div></li>
+            <li><div id="achievements-button" title="Skills / Habilidades"></div></li>
+            <li><div id="quests-button" title="Quests / Tasks"></div></li>
             <li><div id="warp-button"></div></li>
             <li><div id="profile-button"></div></li>
             <li><div id="friends-button"></div></li>
@@ -749,6 +749,35 @@
                         <p id="quests-logs-requirements">None</p>
                     </div>
                 </div>
+            </div>
+        </div>
+
+        <div id="class-skills" class="slice-container">
+            <div id="close-class-skills" class="close-container"></div>
+
+            <div id="class-skills-header">
+                <div>
+                    <span class="class-skills-eyebrow stroke">Skills / Habilidades</span>
+                    <h2 id="class-skills-class" class="stroke">Guerreiro</h2>
+                </div>
+                <span id="class-skills-status" class="stroke">Passivas preparadas</span>
+            </div>
+
+            <div id="class-skills-content">
+                <section class="class-skills-section">
+                    <h3 class="stroke">Skills Ativas</h3>
+                    <ul id="class-skills-active"></ul>
+                </section>
+
+                <section class="class-skills-section">
+                    <h3 class="stroke">Skills Passivas</h3>
+                    <ul id="class-skills-passive"></ul>
+                </section>
+
+                <section class="class-skills-section">
+                    <h3 class="stroke">Progressao</h3>
+                    <ul id="class-skills-progression"></ul>
+                </section>
             </div>
         </div>
 

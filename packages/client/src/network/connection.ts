@@ -818,6 +818,7 @@ export default class Connection {
         }
 
         this.menu.synchronize('profile');
+        this.menu.synchronize('classSkills');
     }
 
     /**

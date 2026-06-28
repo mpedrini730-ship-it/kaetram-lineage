@@ -25,6 +25,7 @@
 .slice-container {
     position: absolute;
     inset: 0;
+    z-index: 20;
 
     display: none;
     flex-direction: row;
@@ -50,6 +51,7 @@
 .slice-container-fancy {
     position: absolute;
     inset: 0;
+    z-index: 20;
 
     display: none;
     flex-direction: row;
@@ -162,6 +164,7 @@
 
 .slice-dialog {
     position: absolute;
+    z-index: 20;
 
     display: none;
 
