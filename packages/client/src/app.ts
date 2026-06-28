@@ -5,6 +5,7 @@ import { isMobile } from './utils/detect';
 import { onSecondaryPress } from './utils/press';
 
 import type { SerializedServer } from '@kaetram/common/types/network';
+import type { CombatClass } from '@kaetram/common/types/combat-class';
 
 type EmptyCallback = () => void;
 type KeyDownCallback = (e: KeyboardEvent) => void;
@@ -608,6 +609,21 @@ export default class App {
         if (!this.isRegistering()) return '';
 
         return this.emailField.value;
+    }
+
+    /**
+     * Grabs the selected combat class from the register screen.
+     * @returns The selected combat class, defaulting to warrior.
+     */
+
+    public getCombatClass(): CombatClass {
+        if (!this.isRegistering()) return 'warrior';
+
+        let selected = document.querySelector<HTMLInputElement>(
+            'input[name="combat-class"]:checked'
+        );
+
+        return (selected?.value || 'warrior') as CombatClass;
     }
 
     /**

@@ -1,4 +1,5 @@
 import type { Modules, Opcodes } from '../../network';
+import type { CombatClass } from '../combat-class';
 
 /**
  * Packet interfaces of data being sent from the client to the server.
@@ -13,6 +14,7 @@ export interface LoginPacket {
     username?: string;
     password?: string;
     email?: string;
+    combatClass?: CombatClass;
 }
 
 export interface EquipmentPacket {

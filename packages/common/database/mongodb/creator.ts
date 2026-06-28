@@ -6,6 +6,7 @@ import type Player from '@kaetram/server/src/game/entity/character/player/player
 import type { Collection, Db } from 'mongodb';
 import type { Modules } from '@kaetram/common/network';
 import type { GuildData } from '@kaetram/common/network/impl/guild';
+import type { CombatClass } from '@kaetram/common/types/combat-class';
 import type { SerializedEffects } from '@kaetram/common/types/status';
 
 // Used for password reset
@@ -23,6 +24,7 @@ export interface PlayerInfo {
     username: string;
     password: string;
     email: string;
+    combatClass?: CombatClass;
     x: number;
     y: number;
     userAgent: string;
@@ -278,6 +280,7 @@ export default class Creator {
             username: player.username,
             password: player.password,
             email: player.email,
+            combatClass: player.combatClass,
             x: player.x,
             y: player.y,
             userAgent: player.userAgent,

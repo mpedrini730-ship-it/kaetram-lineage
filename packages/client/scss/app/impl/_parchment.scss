@@ -67,6 +67,101 @@
     }
 }
 
+#combat-class-select {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.25em;
+
+    margin: 0.25em 0;
+    padding: 0.25em;
+
+    color: #eadfbd;
+    background: rgb(24 15 10 / 58%);
+    border: 1px solid rgb(245 210 122 / 35%);
+
+    legend {
+        padding: 0 0.4em;
+        color: #f5d27a;
+        font-size: 0.8em;
+        text-shadow: 0 0.1em 0.1em #160b04;
+    }
+
+    label {
+        cursor: pointer;
+
+        display: flex;
+        align-items: flex-start;
+        gap: 0.2em;
+
+        min-width: 0;
+        padding: 0.25em;
+
+        text-align: left;
+        background: rgb(0 0 0 / 28%);
+        border: 1px solid rgb(255 255 255 / 12%);
+    }
+
+    input {
+        flex: 0 0 auto;
+        margin: 0.15em 0 0;
+    }
+
+    strong,
+    small {
+        display: block;
+    }
+
+    strong {
+        color: #f5d27a;
+        font-size: 0.75em;
+    }
+
+    small {
+        color: #d9cfb1;
+        font-size: 0.62em;
+        line-height: 1.1;
+    }
+}
+
+#create-character {
+    overflow: hidden;
+    height: 17.75em;
+
+    form {
+        gap: 0.15em;
+        justify-content: center;
+
+        input {
+            padding: 0.45em 0.65em;
+        }
+
+        .validation-summary {
+            height: 1.25em;
+        }
+    }
+
+    #combat-class-select {
+        margin: 0.1em 0;
+        padding: 0.2em;
+
+        label {
+            padding: 0.18em;
+        }
+
+        legend {
+            font-size: 0.7em;
+        }
+
+        strong {
+            font-size: 0.68em;
+        }
+
+        small {
+            font-size: 0.56em;
+        }
+    }
+}
+
 .parchment-left {
     position: absolute;
     top: 0;
@@ -157,6 +252,15 @@
 
         .button-row {
             flex-flow: column;
+        }
+
+        #combat-class-select {
+            grid-template-columns: 1fr;
+            margin: 0.25em 0;
+
+            small {
+                font-size: 0.68em;
+            }
         }
 
         .slice-button {

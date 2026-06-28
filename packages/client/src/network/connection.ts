@@ -218,7 +218,8 @@ export default class Connection {
 
         let username = this.app.getUsername(),
             password = this.app.getPassword(),
-            email = this.app.getEmail();
+            email = this.app.getEmail(),
+            combatClass = this.app.getCombatClass();
 
         // Assign username to palyer object (will get overriden after login is completed).
         this.game.player.name = username.toLowerCase();
@@ -229,7 +230,8 @@ export default class Connection {
                 opcode: Opcodes.Login.Register,
                 username,
                 password,
-                email
+                email,
+                combatClass
             });
 
         // Send login packet if the user is logging in.

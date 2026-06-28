@@ -19,6 +19,7 @@ import Formulas from '../../../../info/formulas';
 import Utils from '@kaetram/common/util/utils';
 import log from '@kaetram/common/util/log';
 import config from '@kaetram/common/config';
+import { normalizeCombatClass } from '@kaetram/common/types/combat-class';
 import { PacketType } from '@kaetram/common/network/modules';
 import { Opcodes, Modules } from '@kaetram/common/network';
 import { Team } from '@kaetram/common/api/minigame';
@@ -58,6 +59,7 @@ import type Packet from '@kaetram/common/network/packet';
 import type MongoDB from '@kaetram/common/database/mongodb/mongodb';
 import type { EntityDisplayInfo } from '@kaetram/common/types/entity';
 import type { Bonuses, Stats } from '@kaetram/common/types/item';
+import type { CombatClass } from '@kaetram/common/types/combat-class';
 import type { ProcessedDoor } from '@kaetram/common/types/map';
 import type { PlayerData } from '@kaetram/common/network/impl/player';
 import type { PointerData } from '@kaetram/common/network/impl/pointer';
@@ -120,6 +122,7 @@ export default class Player extends Character {
     public username = '';
     public password = '';
     public email = '';
+    public combatClass: CombatClass = 'warrior';
     public userAgent = '';
     public guild = '';
 
@@ -242,6 +245,7 @@ export default class Player extends Character {
         this.y = data.y;
         this.name = data.username;
         this.guild = data.guild;
+        this.combatClass = normalizeCombatClass(data.combatClass);
         this.rank = data.rank || Modules.Ranks.None;
         this.ban = data.ban;
         this.jail = data.jail;
@@ -2403,6 +2407,7 @@ export default class Player extends Character {
         // Sprite key is the armour key.
         data.name = Utils.formatName(this.username);
         data.rank = this.rank;
+        data.combatClass = this.combatClass;
         data.level = this.skills.getCombatLevel();
         data.hitPoints = this.hitPoints.getHitPoints();
         data.maxHitPoints = this.hitPoints.getMaxHitPoints();

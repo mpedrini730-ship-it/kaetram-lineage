@@ -6,6 +6,7 @@ import log from '@kaetram/common/util/log';
 import Utils from '@kaetram/common/util/utils';
 import Filter from '@kaetram/common/util/filter';
 import Creator from '@kaetram/common/database/mongodb/creator';
+import { normalizeCombatClass } from '@kaetram/common/types/combat-class';
 import { SpawnPacket, HandshakePacket as Handshake } from '@kaetram/common/network/impl';
 import { Opcodes, Packets } from '@kaetram/common/network';
 
@@ -192,7 +193,7 @@ export default class Incoming {
         // Ensure the handshake has been completed before proceeding.
         if (!this.completedHandshake) return this.connection.reject('lost');
 
-        let { opcode, username, password, email } = data;
+        let { opcode, username, password, email, combatClass } = data;
 
         if (username) {
             // Format username by making it all lower case, shorter than 32 characters, and no spaces.
@@ -203,6 +204,8 @@ export default class Incoming {
 
             if (password) this.player.password = password.slice(0, 64);
             if (email) this.player.email = email;
+            if (opcode === Opcodes.Login.Register)
+                this.player.combatClass = normalizeCombatClass(combatClass);
 
             // Reject connection if player is already logged in.
             if (this.world.isOnline(this.player.username))

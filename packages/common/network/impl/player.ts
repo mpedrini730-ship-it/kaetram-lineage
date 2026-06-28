@@ -5,6 +5,7 @@ import { Packets } from '@kaetram/common/network';
 import type { Opcodes, Modules } from '@kaetram/common/network';
 import type { EntityData } from '@kaetram/common/types/entity';
 import type { EquipmentData } from '@kaetram/common/network/impl/equipment';
+import type { CombatClass } from '@kaetram/common/types/combat-class';
 
 export interface PlayerPacketData {
     username: string;
@@ -14,6 +15,7 @@ export interface PlayerPacketData {
 
 export interface PlayerData extends EntityData {
     rank: Modules.Ranks;
+    combatClass: CombatClass;
     pvp: boolean;
     orientation: number;
 

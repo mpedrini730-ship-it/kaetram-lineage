@@ -130,6 +130,32 @@ let currentLanguage = getLanguage(),
                     autocomplete="off"
                 />
 
+                <fieldset id="combat-class-select">
+                    <legend>Classe</legend>
+
+                    <label>
+                        <input type="radio" name="combat-class" value="warrior" checked />
+                        <span>
+                            <strong>Guerreiro</strong>
+                            <small>Forte no corpo a corpo, usa espada e armadura pesada.</small>
+                        </span>
+                    </label>
+                    <label>
+                        <input type="radio" name="combat-class" value="mage" />
+                        <span>
+                            <strong>Mago</strong>
+                            <small>Usa magia de ataque, tem alto dano mágico e defesa menor.</small>
+                        </span>
+                    </label>
+                    <label>
+                        <input type="radio" name="combat-class" value="archer" />
+                        <span>
+                            <strong>Arqueiro</strong>
+                            <small>Ataca de longe com arco, tem bom dano físico à distância.</small>
+                        </span>
+                    </label>
+                </fieldset>
+
                 <div class="validation-summary"></div>
 
                 <div class="button-row">

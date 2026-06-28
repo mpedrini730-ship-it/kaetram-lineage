@@ -13,6 +13,7 @@ import type { Light } from '@kaetram/common/types/item';
 import type { GuildPacketData } from '@kaetram/common/types/messages/outgoing';
 import type { AchievementData } from '@kaetram/common/network/impl/achievement';
 import type { PlayerData } from '@kaetram/common/network/impl/player';
+import type { CombatClass } from '@kaetram/common/types/combat-class';
 import type { SkillData } from '@kaetram/common/network/impl/skill';
 import type { QuestData } from '@kaetram/common/network/impl/quest';
 import type { AbilityData } from '@kaetram/common/network/impl/ability';
@@ -42,6 +43,7 @@ export default class Player extends Character {
 
     public rank: Modules.Ranks = Modules.Ranks.None;
     public crown: Modules.Crowns = Modules.Crowns.None;
+    public combatClass: CombatClass = 'warrior';
 
     public guild!: Partial<GuildData> | undefined;
 
@@ -110,6 +112,7 @@ export default class Player extends Character {
         this.movementSpeed = data.movementSpeed!;
         this.orientation = data.orientation!;
         this.attackRange = data.attackRange!;
+        this.combatClass = data.combatClass || 'warrior';
 
         if (data.displayInfo) this.nameColour = data.displayInfo.colour!;
 
