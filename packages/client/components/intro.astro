@@ -1,5 +1,5 @@
 ---
-import { t, getLanguage } from '@kaetram/common/i18n';
+import { getLanguage } from '@kaetram/common/i18n';
 
 let currentLanguage = getLanguage(),
     languages = [
@@ -17,7 +17,10 @@ let currentLanguage = getLanguage(),
 <div id="intro">
     <section id="parchment" class="load-character slice-menu-fancy">
         <article id="load-character">
-            <h1 class="title-decoration">{t('game:NAME')}</h1>
+            <div class="intro-brand">
+                <h1 class="title-decoration">Lineage 2 FuLL</h1>
+                <p>Um novo mundo de farm, classes e aventuras.</p>
+            </div>
 
             <form onsubmit={'return false'}>
                 <input
