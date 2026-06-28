@@ -5,6 +5,7 @@ import { attachTooltip } from '../../../utils/tooltip';
 import { Modules } from '@kaetram/common/network';
 
 import type Player from '../../../entity/character/player/player';
+import type { CombatClass } from '@kaetram/common/types/combat-class';
 
 type UnequipCallback = (type: Modules.Equipment) => void;
 type StyleCallback = (style: Modules.AttackStyle) => void;
@@ -13,6 +14,7 @@ export default class State extends Menu {
     // General player information.
     private level: HTMLElement = document.querySelector('#profile-level')!;
     private experience: HTMLElement = document.querySelector('#profile-experience')!;
+    private combatClass: HTMLElement = document.querySelector('#profile-combat-class')!;
 
     // Pet pickup button
     private petPickupButton: HTMLElement = document.querySelector('#pickup-pet-button')!;
@@ -122,6 +124,7 @@ export default class State extends Menu {
         // Synchronize the player's general information
         this.level.textContent = `Level ${this.player.level}`;
         this.experience.textContent = `${this.player.getTotalExperience()}`;
+        this.combatClass.textContent = this.getCombatClassName(this.player.combatClass);
 
         // Synchronize equipment data
         this.helmet.style.backgroundImage =
@@ -263,6 +266,23 @@ export default class State extends Menu {
         }
 
         return 'Create a bug report if you see this :)';
+    }
+
+    private getCombatClassName(combatClass: CombatClass = 'warrior'): string {
+        switch (combatClass) {
+            case 'mage': {
+                return 'Mago';
+            }
+
+            case 'archer': {
+                return 'Arqueiro';
+            }
+
+            case 'warrior':
+            default: {
+                return 'Guerreiro';
+            }
+        }
     }
 
     /**

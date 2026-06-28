@@ -45,8 +45,13 @@
 
     #profile-level,
     #profile-experience,
+    #profile-combat-class,
     span {
         font-size: 1.1em;
+    }
+
+    > span {
+        white-space: nowrap;
     }
 
     .button-row {
