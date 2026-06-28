@@ -406,6 +406,11 @@
         "store": "startshop"
     },
 
+    "farmshopnpc": {
+        "name": "Farm Shop",
+        "store": "farmshop"
+    },
+
     "royalguard": {
         "name": "Royal Guard",
         "text": ["There shall be no trespassing!"]
