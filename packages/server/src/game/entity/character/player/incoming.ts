@@ -6,7 +6,8 @@ import log from '@kaetram/common/util/log';
 import Utils from '@kaetram/common/util/utils';
 import Filter from '@kaetram/common/util/filter';
 import Creator from '@kaetram/common/database/mongodb/creator';
-import { normalizeCombatClass } from '@kaetram/common/types/combat-class';
+import Item from '../../objects/item';
+import { normalizeCombatClass, type CombatClass } from '@kaetram/common/types/combat-class';
 import { SpawnPacket, HandshakePacket as Handshake } from '@kaetram/common/network/impl';
 import { Opcodes, Packets } from '@kaetram/common/network';
 
@@ -39,6 +40,28 @@ import type {
     LootBagPacket
 } from '@kaetram/common/types/messages/incoming';
 import type { QuestPacketData } from '@kaetram/common/network/impl/quest';
+
+const StartingClassEquipment: Record<
+    CombatClass,
+    { weapon: string; chestplate: string; arrows?: { key: string; count: number } }
+> = {
+    warrior: {
+        weapon: 'coppersword',
+        chestplate: 'copperchestplate'
+    },
+    mage: {
+        weapon: 'aquastaff',
+        chestplate: 'bluemysticchest'
+    },
+    archer: {
+        weapon: 'woodenbow',
+        chestplate: 'leatherchest',
+        arrows: {
+            key: 'arrow',
+            count: 500
+        }
+    }
+};
 
 export default class Incoming {
     private world: World;
@@ -204,8 +227,10 @@ export default class Incoming {
 
             if (password) this.player.password = password.slice(0, 64);
             if (email) this.player.email = email;
-            if (opcode === Opcodes.Login.Register)
+            if (opcode === Opcodes.Login.Register) {
                 this.player.combatClass = normalizeCombatClass(combatClass);
+                this.equipStartingClassGear();
+            }
 
             // Reject connection if player is already logged in.
             if (this.world.isOnline(this.player.username))
@@ -245,6 +270,26 @@ export default class Incoming {
                 return;
             }
         }
+    }
+
+    /**
+     * Equips starting gear only during character registration.
+     */
+
+    private equipStartingClassGear(): void {
+        let gear = StartingClassEquipment[this.player.combatClass],
+            weapon = new Item(gear.weapon, -1, -1, true, 1),
+            chestplate = new Item(gear.chestplate, -1, -1, true, 1);
+
+        this.player.equipment
+            .getWeapon()
+            .update(weapon, this.player.getLastAttackStyle(weapon.weaponType));
+        this.player.equipment.getChestplate().update(chestplate);
+
+        if (gear.arrows)
+            this.player.equipment
+                .getArrows()
+                .update(new Item(gear.arrows.key, -1, -1, true, gear.arrows.count));
     }
 
     private handleReady(data: ReadyPacket): void {
