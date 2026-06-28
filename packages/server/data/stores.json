@@ -291,5 +291,43 @@
         ],
         "refresh": 600000,
         "currency": "gold"
+    },
+
+    "farmshop": {
+        "items": [
+            {
+                "key": "flask",
+                "count": -1,
+                "price": 5
+            },
+            {
+                "key": "manaflask",
+                "count": -1,
+                "price": 5
+            },
+            {
+                "key": "starterbox",
+                "count": -1,
+                "price": 30
+            },
+            {
+                "key": "weaponfragment",
+                "count": -1,
+                "price": 10
+            },
+            {
+                "key": "armorfragment",
+                "count": -1,
+                "price": 10
+            },
+            {
+                "key": "jewelfragment",
+                "count": -1,
+                "price": 10
+            }
+        ],
+        "refresh": 600000,
+        "restricted": true,
+        "currency": "farmcoin"
     }
 }
