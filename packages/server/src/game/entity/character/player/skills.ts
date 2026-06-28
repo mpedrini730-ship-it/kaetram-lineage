@@ -19,7 +19,11 @@ import Alchemy from './skill/impl/alchemy';
 import Formulas from '../../../../info/formulas';
 
 import { Modules, Opcodes } from '@kaetram/common/network';
-import { applyClassMultiplier, getClassBalance } from '@kaetram/common/types/class-progression';
+import {
+    applyClassMultiplier,
+    getClassBalance,
+    getClassHitPointsMultiplier
+} from '@kaetram/common/types/class-progression';
 import { ExperiencePacket, PointsPacket, SkillPacket } from '@kaetram/common/network/impl';
 
 import type Player from './player';
@@ -107,18 +111,22 @@ export default class Skills {
 
         let health = this.get(Modules.Skills.Health),
             magic = this.get(Modules.Skills.Magic),
-            classBalance = getClassBalance(this.player.combatClass);
+            classBalance = getClassBalance(this.player.combatClass),
+            combatLevel = this.getCombatLevel();
 
         // Update max hit points and mana.
         this.player.hitPoints.setMaxHitPoints(
-            applyClassMultiplier(Formulas.getMaxHitPoints(health.level), classBalance.hpMultiplier)
+            applyClassMultiplier(
+                applyClassMultiplier(Formulas.getMaxHitPoints(health.level), classBalance.hpMultiplier),
+                getClassHitPointsMultiplier(this.player.combatClass, combatLevel)
+            )
         );
         this.player.mana.setMaxMana(
             applyClassMultiplier(Formulas.getMaxMana(magic.level), classBalance.mpMultiplier)
         );
 
         // Update the player's level.
-        this.player.level = this.getCombatLevel();
+        this.player.level = combatLevel;
 
         // Synchronize the player's level packet.
         this.player.send(

@@ -1,4 +1,18 @@
 import awareness from './awareness';
+import {
+    ArrowShot,
+    Fireball,
+    Frost,
+    Heal,
+    HunterStep,
+    IronBody,
+    MagicBolt,
+    PowerShot,
+    PowerStrike,
+    Slash,
+    SlowArrow,
+    Taunt
+} from './classskills';
 import dualistsmark from './dualistsmark';
 import hotshot from './hotshot';
 import intimidate from './intimidate';
@@ -15,5 +29,17 @@ export default {
     hotshot,
     thickskin,
     precognition,
-    secretcalling
+    secretcalling,
+    slash: Slash,
+    powerstrike: PowerStrike,
+    ironbody: IronBody,
+    taunt: Taunt,
+    magicbolt: MagicBolt,
+    fireball: Fireball,
+    heal: Heal,
+    frost: Frost,
+    arrowshot: ArrowShot,
+    powershot: PowerShot,
+    hunterstep: HunterStep,
+    slowarrow: SlowArrow
 };

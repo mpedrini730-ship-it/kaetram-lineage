@@ -14,6 +14,7 @@ type StopPathingCallback = (gridX: number, gridY: number, forced: boolean) => vo
 
 type HitPointsCallback = (hitPoints: number, maxHitPoints: number, decrease?: boolean) => void;
 type FallbackCallback = (x: number, y: number) => void;
+type EffectCallback = (effect: Modules.Effects, active: boolean) => void;
 
 interface EffectInfo {
     key: string;
@@ -42,6 +43,7 @@ export default class Character extends Entity {
 
     private attackers: { [id: string]: Character } = {};
     private followers: { [id: string]: Character } = {};
+    private effectCallback?: EffectCallback;
 
     public movement = new Transition();
     public handler: Handler;
@@ -360,6 +362,7 @@ export default class Character extends Entity {
         if (this.hasEffect(effect)) return;
 
         this.statusEffects.push(effect);
+        this.effectCallback?.(effect, true);
     }
 
     /**
@@ -390,6 +393,7 @@ export default class Character extends Entity {
         if (effect === Modules.Effects.Terror) this.removeEffect(Modules.Effects.TerrorStatus);
 
         this.statusEffects = this.statusEffects.filter((e) => e !== effect);
+        this.effectCallback?.(effect, false);
     }
 
     /**
@@ -397,7 +401,19 @@ export default class Character extends Entity {
      */
 
     public removeAllEffects(): void {
+        for (let effect of this.statusEffects) this.effectCallback?.(effect, false);
+
         this.statusEffects = [];
+    }
+
+    /**
+     * Triggered whenever a status effect is added or removed from the character.
+     * Used by local UI surfaces such as the active buff strip.
+     * @param callback The callback we are registering.
+     */
+
+    public onEffect(callback: EffectCallback): void {
+        this.effectCallback = callback;
     }
 
     /**

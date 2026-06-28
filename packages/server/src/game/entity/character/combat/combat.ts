@@ -4,9 +4,20 @@ import Formulas from '../../../../info/formulas';
 
 import log from '@kaetram/common/util/log';
 import { Modules, Opcodes } from '@kaetram/common/network';
+import { getClassPassiveDamageDealtMultiplier } from '@kaetram/common/types/class-progression';
 import { CombatPacket, SpawnPacket } from '@kaetram/common/network/impl';
 
 import type Character from '../character';
+
+interface AbilityHitOptions {
+    multiplier?: number;
+    hitType?: Modules.Hits;
+    range?: number;
+    aoe?: number;
+    magic?: boolean;
+    archery?: boolean;
+    attackStyle?: Modules.AttackStyle;
+}
 
 export default class Combat {
     public started = false;
@@ -217,6 +228,62 @@ export default class Combat {
 
         // Spawn the projectile in the game client.
         this.character.sendToRegions(new SpawnPacket(projectile));
+    }
+
+    /**
+     * Performs a one-off ability hit using the same combat packets, damage
+     * formulas, projectiles, and status effects as the regular attack loop.
+     * @param options Ability damage and range customization.
+     * @returns Whether the ability hit was successfully sent.
+     */
+
+    public useAbilityHit(options: AbilityHitOptions = {}): boolean {
+        if (
+            !this.character.hasTarget() ||
+            this.character.target?.isDead() ||
+            this.character.teleporting ||
+            this.character.isStunned()
+        )
+            return false;
+
+        if (
+            options.range !== undefined &&
+            this.character.getDistance(this.character.target!) > options.range
+        )
+            return false;
+
+        let hitType = options.hitType || this.character.getDamageType(),
+            damage = Formulas.getDamage(
+                this.character,
+                this.character.target!,
+                hitType === Modules.Hits.Critical
+            );
+
+        if (this.character.isPlayer())
+            damage *= getClassPassiveDamageDealtMultiplier(
+                this.character.combatClass,
+                options.magic ? 'magic' : options.archery ? 'archery' : 'melee',
+                this.character.level
+            );
+
+        damage = Math.max(1, Math.floor(damage * (options.multiplier || 1)));
+
+        this.sendAttack(
+            new Hit(
+                hitType,
+                damage,
+                this.character.isRanged(),
+                options.aoe || 0,
+                options.magic ?? this.character.isMagic(),
+                options.archery ?? this.character.isArcher(),
+                options.attackStyle ?? this.character.getAttackStyle()
+            )
+        );
+
+        this.lastAttack = Date.now();
+        this.attackCallback?.();
+
+        return true;
     }
 
     /**

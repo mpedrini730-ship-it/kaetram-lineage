@@ -161,5 +161,125 @@
                 "mana": 15
             }
         }
+    },
+
+    "slash": {
+        "type": "active",
+        "levels": {
+            "1": { "cooldown": 6000, "duration": 600, "mana": 6 },
+            "2": { "cooldown": 5500, "duration": 600, "mana": 7 },
+            "3": { "cooldown": 5000, "duration": 600, "mana": 8 },
+            "4": { "cooldown": 4500, "duration": 600, "mana": 9 }
+        }
+    },
+
+    "powerstrike": {
+        "type": "active",
+        "levels": {
+            "1": { "cooldown": 12000, "duration": 700, "mana": 12 },
+            "2": { "cooldown": 11000, "duration": 700, "mana": 13 },
+            "3": { "cooldown": 10000, "duration": 700, "mana": 14 },
+            "4": { "cooldown": 9000, "duration": 700, "mana": 15 }
+        }
+    },
+
+    "ironbody": {
+        "type": "active",
+        "levels": {
+            "1": { "cooldown": 45000, "duration": 12000, "mana": 14 },
+            "2": { "cooldown": 42000, "duration": 14000, "mana": 15 },
+            "3": { "cooldown": 39000, "duration": 16000, "mana": 16 },
+            "4": { "cooldown": 36000, "duration": 18000, "mana": 17 }
+        }
+    },
+
+    "taunt": {
+        "type": "active",
+        "levels": {
+            "1": { "cooldown": 18000, "duration": 900, "mana": 10 },
+            "2": { "cooldown": 17000, "duration": 900, "mana": 11 },
+            "3": { "cooldown": 16000, "duration": 900, "mana": 12 },
+            "4": { "cooldown": 15000, "duration": 900, "mana": 13 }
+        }
+    },
+
+    "magicbolt": {
+        "type": "active",
+        "levels": {
+            "1": { "cooldown": 6500, "duration": 600, "mana": 8 },
+            "2": { "cooldown": 6000, "duration": 600, "mana": 9 },
+            "3": { "cooldown": 5500, "duration": 600, "mana": 10 },
+            "4": { "cooldown": 5000, "duration": 600, "mana": 11 }
+        }
+    },
+
+    "fireball": {
+        "type": "active",
+        "levels": {
+            "1": { "cooldown": 14000, "duration": 700, "mana": 16 },
+            "2": { "cooldown": 13000, "duration": 700, "mana": 17 },
+            "3": { "cooldown": 12000, "duration": 700, "mana": 18 },
+            "4": { "cooldown": 11000, "duration": 700, "mana": 19 }
+        }
+    },
+
+    "heal": {
+        "type": "active",
+        "levels": {
+            "1": { "cooldown": 16000, "duration": 800, "mana": 14 },
+            "2": { "cooldown": 15000, "duration": 800, "mana": 15 },
+            "3": { "cooldown": 14000, "duration": 800, "mana": 16 },
+            "4": { "cooldown": 13000, "duration": 800, "mana": 17 }
+        }
+    },
+
+    "frost": {
+        "type": "active",
+        "levels": {
+            "1": { "cooldown": 18000, "duration": 900, "mana": 14 },
+            "2": { "cooldown": 17000, "duration": 900, "mana": 15 },
+            "3": { "cooldown": 16000, "duration": 900, "mana": 16 },
+            "4": { "cooldown": 15000, "duration": 900, "mana": 17 }
+        }
+    },
+
+    "arrowshot": {
+        "type": "active",
+        "levels": {
+            "1": { "cooldown": 6500, "duration": 600, "mana": 6 },
+            "2": { "cooldown": 6000, "duration": 600, "mana": 7 },
+            "3": { "cooldown": 5500, "duration": 600, "mana": 8 },
+            "4": { "cooldown": 5000, "duration": 600, "mana": 9 }
+        }
+    },
+
+    "powershot": {
+        "type": "active",
+        "levels": {
+            "1": { "cooldown": 13000, "duration": 700, "mana": 12 },
+            "2": { "cooldown": 12000, "duration": 700, "mana": 13 },
+            "3": { "cooldown": 11000, "duration": 700, "mana": 14 },
+            "4": { "cooldown": 10000, "duration": 700, "mana": 15 }
+        }
+    },
+
+    "hunterstep": {
+        "type": "active",
+        "levels": {
+            "1": { "cooldown": 42000, "duration": 10000, "mana": 12 },
+            "2": { "cooldown": 39000, "duration": 12000, "mana": 13 },
+            "3": { "cooldown": 36000, "duration": 14000, "mana": 14 },
+            "4": { "cooldown": 33000, "duration": 16000, "mana": 15 }
+        }
+    },
+
+    "slowarrow": {
+        "type": "active",
+        "levels": {
+            "1": { "cooldown": 17000, "duration": 900, "mana": 10 },
+            "2": { "cooldown": 16000, "duration": 900, "mana": 11 },
+            "3": { "cooldown": 15000, "duration": 900, "mana": 12 },
+            "4": { "cooldown": 14000, "duration": 900, "mana": 13 }
+        }
     }
 }

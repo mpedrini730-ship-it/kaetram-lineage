@@ -2,6 +2,7 @@ import Data from '../../../../../../data/abilities.json';
 
 import { Modules } from '@kaetram/common/network';
 import log from '@kaetram/common/util/log';
+import { getClassAbilityManaCost } from '@kaetram/common/types/class-progression';
 
 import type { AbilityData, RawAbility, RawAbilityData } from '@kaetram/common/network/impl/ability';
 import type Player from '../player';
@@ -46,6 +47,8 @@ export default class Ability {
             log.warning(`Ability ${this.key} has no cooldown or duration.`);
             return false;
         }
+
+        mana = getClassAbilityManaCost(player.combatClass, mana, player.level);
 
         // Player doesn't have enough mana.
         if (player.mana.getMana() < mana) {

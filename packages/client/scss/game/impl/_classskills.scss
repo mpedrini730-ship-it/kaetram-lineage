@@ -82,6 +82,7 @@
 
 .class-skill-row,
 .class-skill-text-row,
+.class-skill-progression-row,
 .class-skill-empty {
     box-sizing: border-box;
     padding: 0.45em;
@@ -99,6 +100,8 @@
 
 .class-skill-icon {
     flex: 0 0 auto;
+    position: relative;
+    overflow: hidden;
 
     width: 2.35em;
     height: 2.35em;
@@ -106,11 +109,112 @@
     background-repeat: no-repeat;
     border: 0.0625em solid #8f6c33;
     border-radius: 0.2em;
-    box-shadow: inset 0 0 0 0.0625em rgb(255 230 160 / 14%);
+    box-shadow:
+        inset 0 0 0 0.0625em rgb(255 230 160 / 14%),
+        0 0.18em 0.45em rgb(0 0 0 / 40%);
+}
+
+.class-passive-row {
+    align-items: flex-start;
+}
+
+.class-passive-icon {
+    background-position: center;
+    background-size: cover;
+
+    &::before,
+    &::after {
+        content: '';
+        position: absolute;
+        pointer-events: none;
+    }
+
+    &::before {
+        inset: 0.22em;
+        border: 0.0625em solid rgb(255 232 164 / 34%);
+        border-radius: 0.16em;
+        box-shadow: inset 0 0 0.55em rgb(255 228 146 / 22%);
+    }
+
+    &::after {
+        inset: 0;
+        background: radial-gradient(circle at 32% 22%, rgb(255 255 255 / 35%), transparent 18%);
+    }
+}
+
+.class-passive-icon-vitality {
+    background-image: linear-gradient(145deg, #381817, #9e302d 52%, #d6a65c);
+
+    &::before {
+        background:
+            linear-gradient(90deg, transparent 38%, rgb(255 232 210 / 86%) 39% 61%, transparent 62%),
+            linear-gradient(0deg, transparent 38%, rgb(255 232 210 / 86%) 39% 61%, transparent 62%);
+    }
+}
+
+.class-passive-icon-heavy-armor-mastery,
+.class-passive-icon-light-armor-mastery,
+.class-passive-icon-robe-mastery {
+    background-image: linear-gradient(145deg, #17191d, #5e6975 52%, #b08a4b);
+
+    &::before {
+        background:
+            linear-gradient(90deg, transparent 24%, rgb(224 217 196 / 74%) 25% 35%, transparent 36% 64%, rgb(224 217 196 / 74%) 65% 75%, transparent 76%),
+            linear-gradient(0deg, transparent 40%, rgb(40 46 54 / 78%) 41% 63%, transparent 64%);
+    }
+}
+
+.class-passive-icon-melee-training,
+.class-passive-icon-bow-mastery {
+    background-image: linear-gradient(145deg, #2d1a12, #7d5227 50%, #e2bd6f);
+
+    &::before {
+        background:
+            linear-gradient(135deg, transparent 38%, rgb(255 232 162 / 86%) 39% 47%, transparent 48%),
+            linear-gradient(135deg, transparent 54%, rgb(63 36 22 / 80%) 55% 64%, transparent 65%);
+    }
+}
+
+.class-passive-icon-shield-defense {
+    background-image: linear-gradient(145deg, #191b24, #4b5668 48%, #c5a056);
+
+    &::before {
+        background:
+            radial-gradient(circle at 50% 36%, rgb(255 232 174 / 66%), transparent 22%),
+            linear-gradient(90deg, transparent 24%, rgb(214 207 186 / 76%) 25% 75%, transparent 76%);
+    }
+}
+
+.class-passive-icon-mana-control,
+.class-passive-icon-spell-power,
+.class-passive-icon-magic-recovery {
+    background-image: linear-gradient(145deg, #162044, #3e74b5 52%, #a6dfff);
+
+    &::before {
+        background:
+            radial-gradient(circle at 55% 42%, rgb(230 250 255 / 90%), transparent 18%),
+            conic-gradient(from 220deg at 50% 58%, transparent, rgb(112 188 255 / 72%), transparent 36%);
+    }
+}
+
+.class-passive-icon-critical-eye,
+.class-passive-icon-hunter-movement {
+    background-image: linear-gradient(145deg, #123225, #4e8b48 52%, #d3c66c);
+
+    &::before {
+        background:
+            radial-gradient(circle at 50% 42%, rgb(232 255 197 / 82%), transparent 16%),
+            linear-gradient(135deg, transparent 18%, rgb(127 222 126 / 72%) 19% 28%, transparent 29%);
+    }
+}
+
+.class-passive-icon-prepared {
+    background-image: linear-gradient(145deg, #24201b, #746443 52%, #c59a4d);
 }
 
 .class-skill-details,
-.class-skill-text-row {
+.class-skill-text-row,
+.class-skill-progression-row {
     display: flex;
     flex-direction: column;
     gap: 0.2em;
@@ -124,6 +228,95 @@
     span,
     small {
         color: #d7c8a2;
+    }
+
+    small {
+        width: max-content;
+        max-width: 100%;
+        padding: 0.08em 0.38em;
+
+        background: rgb(0 0 0 / 30%);
+        border: 0.0625em solid rgb(200 154 73 / 32%);
+        border-radius: 0.2em;
+    }
+}
+
+.class-passive-status-active {
+    color: #bdf3a8 !important;
+}
+
+.class-passive-status-active-limited {
+    color: #bdf3a8 !important;
+}
+
+.class-passive-status-prepared {
+    color: #b9a98a !important;
+}
+
+.class-skill-progression-row {
+    gap: 0.38em;
+    padding: 0.55em;
+
+    span {
+        color: #d7c8a2;
+        line-height: 1.25;
+    }
+}
+
+.class-progression-header {
+    display: flex;
+    gap: 0.45em;
+    align-items: center;
+    justify-content: space-between;
+
+    strong {
+        color: #f1d58d;
+        text-shadow: 0 0 0.35em rgb(221 160 61 / 36%);
+    }
+}
+
+.class-progression-badge {
+    flex: 0 0 auto;
+
+    min-width: 6.8em;
+    padding: 0.14em 0.48em;
+
+    font-size: 0.72em;
+    font-weight: 700;
+    color: white;
+    text-align: center;
+
+    border-radius: 0.2em;
+    box-shadow:
+        inset 0 0 0 0.0625em rgb(255 255 255 / 18%),
+        0 0.15em 0.35em rgb(0 0 0 / 35%);
+}
+
+.class-progression-unlocked {
+    border-color: rgb(104 186 96 / 58%);
+    box-shadow:
+        inset 0 0 0 0.0625em rgb(177 255 157 / 10%),
+        0 0 0.45em rgb(61 155 68 / 12%);
+
+    .class-progression-badge {
+        background:
+            linear-gradient(180deg, rgb(154 227 132 / 92%), rgb(47 120 54 / 96%)),
+            #3c8f43;
+        text-shadow: 0 0.0625em 0.12em rgb(0 0 0 / 75%);
+    }
+}
+
+.class-progression-locked {
+    border-color: rgb(177 70 70 / 58%);
+    box-shadow:
+        inset 0 0 0 0.0625em rgb(255 178 178 / 8%),
+        0 0 0.45em rgb(150 50 50 / 10%);
+
+    .class-progression-badge {
+        background:
+            linear-gradient(180deg, rgb(215 96 82 / 94%), rgb(111 38 38 / 96%)),
+            #8d3434;
+        text-shadow: 0 0.0625em 0.12em rgb(0 0 0 / 75%);
     }
 }
 

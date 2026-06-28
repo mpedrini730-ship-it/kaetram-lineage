@@ -22,6 +22,7 @@ import type { GuildData, Member } from '@kaetram/common/network/impl/guild';
 import type { EquipmentData } from '@kaetram/common/network/impl/equipment';
 
 type AbilityCallback = (key: string, level: number, quickSlot: number) => void;
+type AbilityToggleCallback = (key: string, active: boolean) => void;
 type PoisonCallback = (status: boolean) => void;
 type ManaCallback = (mana: number, maxMana: number) => void;
 type SkillCallback = () => void;
@@ -71,6 +72,7 @@ export default class Player extends Character {
     private syncCallback?: () => void;
     private poisonCallback?: PoisonCallback;
     private abilityCallback?: AbilityCallback;
+    private abilityToggleCallback?: AbilityToggleCallback;
     private manaCallback?: ManaCallback;
     private skillCallback?: SkillCallback;
 
@@ -912,6 +914,11 @@ export default class Player extends Character {
 
     public toggleAbility(key: string): void {
         this.abilities[key]?.toggle();
+        this.abilityToggleCallback?.(key, !!this.abilities[key]?.active);
+    }
+
+    public onAbilityToggle(callback: AbilityToggleCallback): void {
+        this.abilityToggleCallback = callback;
     }
 
     /**

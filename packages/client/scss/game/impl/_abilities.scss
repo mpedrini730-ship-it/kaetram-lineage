@@ -84,6 +84,19 @@
     animation: quickslot-invalid 0.28s ease-out;
 }
 
+.quickslot-cooldown {
+    pointer-events: none;
+
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+
+    background: rgb(0 0 0 / 68%);
+    border-radius: 0.2em;
+    transform-origin: bottom;
+    animation: quickslot-cooldown linear forwards;
+}
+
 @keyframes quickslot-used {
     0% {
         box-shadow:
@@ -100,6 +113,16 @@
 
     100% {
         transform: none;
+    }
+}
+
+@keyframes quickslot-cooldown {
+    from {
+        transform: scaleY(1);
+    }
+
+    to {
+        transform: scaleY(0);
     }
 }
 
@@ -167,6 +190,80 @@
     background-size: calc(width('abilityicons') * 0.196875rem);
 }
 
+.quickslot-icon-slash {
+    background-image:
+        linear-gradient(135deg, transparent 35%, rgb(255 242 185 / 90%) 36% 45%, transparent 46%),
+        radial-gradient(circle at 68% 28%, #fff0b6, transparent 20%),
+        linear-gradient(145deg, #783018, #d19045 52%, #3b1c13);
+}
+
+.quickslot-icon-powerstrike {
+    background-image:
+        radial-gradient(circle at 50% 42%, rgb(255 233 143 / 92%), transparent 22%),
+        linear-gradient(135deg, #3b1b12, #c54f2d 48%, #f1ba5c);
+}
+
+.quickslot-icon-ironbody {
+    background-image:
+        radial-gradient(circle at 50% 35%, rgb(255 241 194 / 72%), transparent 24%),
+        linear-gradient(160deg, #20242b, #7f8791 48%, #30271b);
+}
+
+.quickslot-icon-taunt {
+    background-image:
+        radial-gradient(circle at 52% 38%, rgb(245 86 70 / 88%), transparent 24%),
+        linear-gradient(145deg, #2b1013, #8b2027 50%, #d59a56);
+}
+
+.quickslot-icon-magicbolt {
+    background-image:
+        radial-gradient(circle at 58% 34%, rgb(224 244 255 / 96%), transparent 18%),
+        linear-gradient(145deg, #19244d, #3e7fc2 52%, #9bd8ff);
+}
+
+.quickslot-icon-fireball {
+    background-image:
+        radial-gradient(circle at 58% 38%, #ffe29b, transparent 24%),
+        linear-gradient(145deg, #41130e, #e25626 50%, #ffc45d);
+}
+
+.quickslot-icon-heal {
+    background-image:
+        linear-gradient(90deg, transparent 38%, rgb(247 255 229 / 95%) 39% 61%, transparent 62%),
+        linear-gradient(0deg, transparent 38%, rgb(247 255 229 / 95%) 39% 61%, transparent 62%),
+        linear-gradient(145deg, #143c2d, #4aa86e 54%, #bdf0a8);
+}
+
+.quickslot-icon-frost {
+    background-image:
+        radial-gradient(circle at 52% 38%, #eefbff, transparent 18%),
+        linear-gradient(145deg, #10283b, #4aa1c5 50%, #c5f6ff);
+}
+
+.quickslot-icon-arrowshot {
+    background-image:
+        linear-gradient(135deg, transparent 38%, rgb(255 232 164 / 90%) 39% 47%, transparent 48%),
+        linear-gradient(145deg, #17331d, #698b3a 54%, #d5b45d);
+}
+
+.quickslot-icon-powershot {
+    background-image:
+        radial-gradient(circle at 62% 36%, rgb(255 236 154 / 92%), transparent 20%),
+        linear-gradient(145deg, #2b1d12, #a46228 50%, #efc36a);
+}
+
+.quickslot-icon-hunterstep {
+    background-image:
+        radial-gradient(circle at 35% 68%, rgb(214 255 196 / 80%), transparent 18%),
+        linear-gradient(145deg, #123226, #4b8a50 52%, #d3cb75);
+}
+
+.quickslot-icon-slowarrow {
+    background-image:
+        linear-gradient(135deg, transparent 38%, rgb(221 250 255 / 92%) 39% 47%, transparent 48%),
+        linear-gradient(145deg, #12283a, #3e86a6 50%, #bdf6ff);
+}
+
 .quickslot-icon-intimidate,
 .quickslot-icon-run,
 .quickslot-icon-awareness,
@@ -183,6 +280,115 @@
     &.active {
         background-position-y: -5.9em;
     }
+}
+
+.quickslot-icon-slash,
+.quickslot-icon-powerstrike,
+.quickslot-icon-ironbody,
+.quickslot-icon-taunt,
+.quickslot-icon-magicbolt,
+.quickslot-icon-fireball,
+.quickslot-icon-heal,
+.quickslot-icon-frost,
+.quickslot-icon-arrowshot,
+.quickslot-icon-powershot,
+.quickslot-icon-hunterstep,
+.quickslot-icon-slowarrow {
+    background-position: center;
+    background-size: cover;
+    position: relative;
+    overflow: hidden;
+
+    &::before {
+        content: '';
+        position: absolute;
+        pointer-events: none;
+    }
+
+    &::before {
+        inset: 0.18em;
+        border: 0.0625em solid rgb(255 236 168 / 32%);
+        border-radius: 0.16em;
+        box-shadow:
+            inset 0 0 0.55em rgb(255 242 197 / 22%),
+            0 0 0.55em rgb(0 0 0 / 38%);
+    }
+
+    &.active {
+        box-shadow:
+            inset 0 0 0 0.125em rgb(255 245 190 / 40%),
+            0 0 0.95em rgb(228 179 82 / 68%);
+    }
+}
+
+.quickslot-icon-slash::before {
+    background:
+        linear-gradient(135deg, transparent 42%, rgb(255 255 235 / 88%) 43% 50%, transparent 51%),
+        linear-gradient(135deg, transparent 30%, rgb(79 36 24 / 76%) 31% 37%, transparent 38%);
+}
+
+.quickslot-icon-powerstrike::before {
+    background:
+        radial-gradient(circle at 52% 42%, rgb(255 241 170 / 82%), transparent 24%),
+        linear-gradient(45deg, transparent 28%, rgb(86 32 20 / 72%) 29% 38%, transparent 39%);
+}
+
+.quickslot-icon-ironbody::before {
+    background:
+        linear-gradient(90deg, transparent 23%, rgb(230 222 196 / 74%) 24% 34%, transparent 35% 65%, rgb(230 222 196 / 74%) 66% 76%, transparent 77%),
+        linear-gradient(0deg, transparent 42%, rgb(50 58 67 / 82%) 43% 61%, transparent 62%);
+}
+
+.quickslot-icon-taunt::before {
+    background:
+        radial-gradient(circle at 50% 38%, rgb(255 93 74 / 78%), transparent 27%),
+        radial-gradient(circle at 36% 34%, rgb(255 224 170 / 70%), transparent 10%),
+        radial-gradient(circle at 64% 34%, rgb(255 224 170 / 70%), transparent 10%);
+}
+
+.quickslot-icon-magicbolt::before {
+    background:
+        radial-gradient(circle at 58% 34%, rgb(237 252 255 / 90%), transparent 16%),
+        conic-gradient(from 210deg at 48% 58%, transparent, rgb(85 176 255 / 78%), transparent 34%);
+}
+
+.quickslot-icon-fireball::before {
+    background:
+        radial-gradient(circle at 54% 42%, rgb(255 239 139 / 92%), transparent 19%),
+        radial-gradient(circle at 48% 54%, rgb(255 80 33 / 82%), transparent 34%);
+}
+
+.quickslot-icon-heal::before {
+    background:
+        linear-gradient(90deg, transparent 38%, rgb(241 255 222 / 90%) 39% 61%, transparent 62%),
+        linear-gradient(0deg, transparent 38%, rgb(241 255 222 / 90%) 39% 61%, transparent 62%);
+}
+
+.quickslot-icon-frost::before {
+    background:
+        radial-gradient(circle at 50% 44%, rgb(240 253 255 / 92%), transparent 18%),
+        linear-gradient(45deg, transparent 38%, rgb(170 238 255 / 76%) 39% 47%, transparent 48%),
+        linear-gradient(135deg, transparent 38%, rgb(170 238 255 / 76%) 39% 47%, transparent 48%);
+}
+
+.quickslot-icon-arrowshot::before,
+.quickslot-icon-slowarrow::before {
+    background:
+        linear-gradient(135deg, transparent 38%, rgb(255 242 190 / 90%) 39% 45%, transparent 46%),
+        linear-gradient(135deg, transparent 52%, rgb(61 35 20 / 80%) 53% 60%, transparent 61%);
+}
+
+.quickslot-icon-powershot::before {
+    background:
+        radial-gradient(circle at 62% 36%, rgb(255 235 145 / 90%), transparent 20%),
+        linear-gradient(135deg, transparent 35%, rgb(255 222 132 / 82%) 36% 44%, transparent 45%);
+}
+
+.quickslot-icon-hunterstep::before {
+    background:
+        radial-gradient(circle at 34% 70%, rgb(218 255 191 / 78%), transparent 18%),
+        linear-gradient(135deg, transparent 18%, rgb(117 214 123 / 72%) 19% 28%, transparent 29%),
+        linear-gradient(35deg, transparent 55%, rgb(255 238 145 / 66%) 56% 64%, transparent 65%);
 }
 
 @media (--sm) {

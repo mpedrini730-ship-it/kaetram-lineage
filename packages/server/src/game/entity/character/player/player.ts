@@ -20,7 +20,14 @@ import Utils from '@kaetram/common/util/utils';
 import log from '@kaetram/common/util/log';
 import config from '@kaetram/common/config';
 import { normalizeCombatClass } from '@kaetram/common/types/combat-class';
-import { getClassBalance, getMovementDelayMultiplier } from '@kaetram/common/types/class-progression';
+import {
+    getClassAbilityProgressionBonus,
+    getClassBalance,
+    getClassPassiveDamageDealtMultiplier,
+    getClassPassiveDamageTakenMultiplier,
+    getClassPassiveManaRecoveryMultiplier,
+    getMovementDelayMultiplier
+} from '@kaetram/common/types/class-progression';
 import { PacketType } from '@kaetram/common/network/modules';
 import { Opcodes, Modules } from '@kaetram/common/network';
 import { Team } from '@kaetram/common/api/minigame';
@@ -511,7 +518,13 @@ export default class Player extends Character {
             case 'passive': {
                 // Increment mana by 1% of the max mana.
                 if (!this.mana.isFull())
-                    this.mana.increment(Math.floor(this.mana.getMaxMana() * 0.01));
+                    this.mana.increment(
+                        Math.floor(
+                            this.mana.getMaxMana() *
+                                0.01 *
+                                getClassPassiveManaRecoveryMultiplier(this.combatClass)
+                        )
+                    );
 
                 // Base healing amount by 0.5% of the max hitpoints.
                 let healAmount = this.hitPoints.getMaxHitPoints() * 0.005;
@@ -1454,7 +1467,17 @@ export default class Player extends Character {
         if (boots.hasMovementModifier()) speed = Math.floor(speed * boots.movementModifier);
 
         // Apply a 10% speed boost if the player running effect is present.
-        if (this.status.has(Modules.Effects.Running)) speed = Math.floor(speed * 0.9);
+        if (this.status.has(Modules.Effects.Running)) {
+            speed = Math.floor(speed * 0.9);
+            speed = Math.floor(
+                speed *
+                    getClassAbilityProgressionBonus(
+                        this.combatClass,
+                        'hunterstep',
+                        this.level
+                    ).runningSpeedMultiplier
+            );
+        }
 
         // Apply a 20% speed boost if the player is using the hot sauce.
         if (this.status.has(Modules.Effects.HotSauce)) speed = Math.floor(speed * 0.8);
@@ -1466,7 +1489,7 @@ export default class Player extends Character {
         )
             speed = Math.floor(speed * 1.25);
 
-        speed = Math.floor(speed * getMovementDelayMultiplier(this.combatClass));
+        speed = Math.floor(speed * getMovementDelayMultiplier(this.combatClass, this.level));
 
         // Halve speed if the player is cheating.
         if (this.isCheater()) speed = Math.floor(speed * 2);
@@ -2543,13 +2566,23 @@ export default class Player extends Character {
             if (!this.hasManaForAttack()) return -3;
 
             // Return the total magic bonus.
-            return this.getBonuses().magic;
+            return Math.floor(
+                this.getBonuses().magic *
+                    getClassPassiveDamageDealtMultiplier(this.combatClass, 'magic', this.level)
+            );
         }
 
         // Return the archery bonus if using ranged weapons.
-        if (this.isArcher()) return this.getBonuses().archery;
+        if (this.isArcher())
+            return Math.floor(
+                this.getBonuses().archery *
+                    getClassPassiveDamageDealtMultiplier(this.combatClass, 'archery', this.level)
+            );
 
-        return this.getBonuses().strength;
+        return Math.floor(
+            this.getBonuses().strength *
+                getClassPassiveDamageDealtMultiplier(this.combatClass, 'melee', this.level)
+        );
     }
 
     /**
@@ -2575,7 +2608,14 @@ export default class Player extends Character {
         let reduction = 1;
 
         // Thick skin increases damage reduction by 20%.
-        if (this.status.has(Modules.Effects.ThickSkin)) reduction -= 0.2;
+        if (this.status.has(Modules.Effects.ThickSkin))
+            reduction -=
+                0.2 +
+                getClassAbilityProgressionBonus(
+                    this.combatClass,
+                    'ironbody',
+                    this.level
+                ).thickSkinReductionBonus;
 
         // Attack style defensive boosts defence by 10%.
         if (this.getAttackStyle() === Modules.AttackStyle.Defensive) reduction -= 0.1;
@@ -2583,7 +2623,11 @@ export default class Player extends Character {
         // Shared attack style defensive boosts defence by 4%.
         if (this.getAttackStyle() === Modules.AttackStyle.Shared) reduction -= 0.04;
 
-        return reduction * getClassBalance(this.combatClass).damageTakenMultiplier;
+        return (
+            reduction *
+            getClassBalance(this.combatClass).damageTakenMultiplier *
+            getClassPassiveDamageTakenMultiplier(this.combatClass)
+        );
     }
 
     /**

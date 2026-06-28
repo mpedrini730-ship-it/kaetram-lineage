@@ -26,7 +26,34 @@ const AbilityTooltips: Record<string, string> = {
     run: 'Run - temporary movement boost.',
     dualistsmark: "Duelist's Mark - temporary attack speed boost.",
     awareness: 'Awareness - passive awareness training.',
-    precognition: 'Precognition - passive defensive instinct.'
+    precognition: 'Precognition - passive defensive instinct.',
+    slash: 'Slash - golpe rapido corpo a corpo.',
+    powerstrike: 'Power Strike - golpe pesado corpo a corpo.',
+    ironbody: 'Iron Body - defesa temporaria.',
+    taunt: 'Taunt - provoca o alvo com efeito de terror.',
+    magicbolt: 'Magic Bolt - disparo magico rapido.',
+    fireball: 'Fireball - magia de fogo com dano em area curta.',
+    heal: 'Heal - recupera vida.',
+    frost: 'Frost - magia de gelo que reduz movimento.',
+    arrowshot: 'Arrow Shot - disparo rapido de arco.',
+    powershot: 'Power Shot - disparo forte de arco.',
+    hunterstep: 'Hunter Step - mobilidade temporaria.',
+    slowarrow: 'Slow Arrow - flecha que aplica gelo.'
+};
+
+const AbilityCooldowns: Record<string, number> = {
+    slash: 6000,
+    powerstrike: 12000,
+    ironbody: 45000,
+    taunt: 18000,
+    magicbolt: 6500,
+    fireball: 14000,
+    heal: 16000,
+    frost: 18000,
+    arrowshot: 6500,
+    powershot: 13000,
+    hunterstep: 42000,
+    slowarrow: 17000
 };
 
 export type SelectCallback = (type: Opcodes.Ability, key: string, index?: number) => void;
@@ -47,6 +74,7 @@ export default class QuickSlots {
 
     public constructor(private player: Player) {
         this.player.onAbility(this.handleAbility.bind(this));
+        this.player.onAbilityToggle(this.toggleAbility.bind(this));
 
         this.loadConfiguration();
 
@@ -182,6 +210,8 @@ export default class QuickSlots {
 
         if (active) element.classList.add('active');
         else element.classList.remove('active');
+
+        if (active) this.startCooldown(element, AbilityCooldowns[key]);
     }
 
     /**
@@ -219,6 +249,7 @@ export default class QuickSlots {
         element.key = undefined;
         element.itemKey = undefined;
         element.shortcutType = undefined;
+        element.textContent = '';
     }
 
     private move(fromIndex: number, toIndex: number): void {
@@ -267,6 +298,20 @@ export default class QuickSlots {
         element.classList.remove('quickslot-used');
         void element.offsetWidth;
         element.classList.add('quickslot-used');
+    }
+
+    private startCooldown(element: HTMLElement, duration = 8000): void {
+        let previous = element.querySelector('.quickslot-cooldown');
+
+        previous?.remove();
+
+        let cooldown = document.createElement('span');
+
+        cooldown.classList.add('quickslot-cooldown');
+        cooldown.style.animationDuration = `${duration}ms`;
+        cooldown.addEventListener('animationend', () => cooldown.remove(), { once: true });
+
+        element.append(cooldown);
     }
 
     private invalid(element: HTMLElement): void {

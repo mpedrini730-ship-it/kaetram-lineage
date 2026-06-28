@@ -8236,7 +8236,7 @@
         "price": 40,
         "stackable": true,
         "edible": true,
-        "maxStackSize": 25,
+        "maxStackSize": 999,
         "plugin": "healingitem",
         "healAmount": 100
     },
@@ -8266,7 +8266,7 @@
         "price": 200,
         "stackable": true,
         "edible": true,
-        "maxStackSize": 30,
+        "maxStackSize": 999,
         "plugin": "healingitem",
         "manaAmount": 35
     },

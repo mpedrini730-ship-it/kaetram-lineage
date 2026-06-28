@@ -213,6 +213,7 @@ export default class Incoming {
             if (opcode === Opcodes.Login.Register) {
                 this.player.combatClass = normalizeCombatClass(combatClass);
                 this.equipStartingClassGear();
+                this.grantStartingConsumables();
                 this.grantStartingClassAbilities();
             }
 
@@ -274,6 +275,15 @@ export default class Incoming {
             this.player.equipment
                 .getArrows()
                 .update(new Item(gear.arrows.key, -1, -1, true, gear.arrows.count));
+    }
+
+    /**
+     * Grants basic consumables only during character registration.
+     */
+
+    private grantStartingConsumables(): void {
+        this.player.inventory.add(new Item('flask', -1, -1, true, 100));
+        this.player.inventory.add(new Item('manaflask', -1, -1, true, 200));
     }
 
     /**
