@@ -354,6 +354,7 @@
     { "id": "npcs/desertnpc", "width": 32, "height": 32 },
     { "id": "npcs/coder", "width": 32, "height": 32 },
     { "id": "npcs/bluestoremannpc", "width": 24, "height": 24, "offsetX": -4, "offsetY": -8 },
+    { "id": "npcs/farmshopnpc", "width": 24, "height": 24, "offsetX": -4, "offsetY": -8 },
     { "id": "npcs/boxingman", "width": 32, "height": 32 },
     { "id": "npcs/beachnpc", "width": 32, "height": 32 },
     { "id": "npcs/bluebikinigirlnpc", "width": 32, "height": 32 },
