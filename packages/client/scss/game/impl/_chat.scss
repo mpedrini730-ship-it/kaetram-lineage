@@ -6,13 +6,35 @@
     scroll-behavior: smooth;
 
     position: absolute;
-    bottom: 3em;
-    left: 1em;
+    bottom: 3.25em;
+    left: 0.75em;
+    z-index: 4;
 
     display: none;
     flex-direction: column;
 
-    width: 24em;
+    width: 22em;
+
+    &::before {
+        content: 'All  System';
+
+        position: absolute;
+        top: -1.05em;
+        left: 0.65em;
+
+        box-sizing: border-box;
+        min-width: 8.5em;
+        height: 1.25em;
+        padding: 0.18em 0.75em 0;
+
+        font-size: 0.85em;
+        color: #d5b668;
+        text-shadow: 0 0.0625em 0.125em black;
+        background: rgb(12 10 9 / 82%);
+        border: 0.0625em solid rgb(176 133 62 / 68%);
+        border-bottom: none;
+        border-radius: 0.25em 0.25em 0 0;
+    }
 
     @media (--portrait) {
         bottom: 6em;
@@ -22,16 +44,22 @@
 
 #chat-frame {
     position: absolute;
+
+    opacity: 0.78;
+    filter: sepia(0.25) saturate(0.75) brightness(0.72);
 }
 
 #chat-log {
     overflow-x: hidden;
     overflow-y: auto;
 
-    height: 10em;
+    height: 8.25em;
     margin: 1em 0.375em 0 0.675em;
+    padding: 0.25em 0.4em;
 
+    background: linear-gradient(180deg, rgb(0 0 0 / 18%), rgb(0 0 0 / 38%));
     text-shadow: 0.125em 0.125em 0.125em black;
+    border-radius: 0.2em;
 
     p {
         margin-bottom: 0.1em;
@@ -52,14 +80,18 @@
     display: none;
 
     box-sizing: border-box;
-    width: 22em;
+    width: 20em;
     height: 1.25em;
     margin-left: 1em;
 
     font-size: 1em;
 
-    background: transparent;
-    border: none;
+    color: #f6ead2;
+    background: rgb(7 7 8 / 72%);
+    border: 0.0625em solid rgb(185 143 69 / 72%);
+    border-radius: 0.2em;
+    outline: none;
+    box-shadow: inset 0 0 0.45em rgb(0 0 0 / 65%);
 }
 
 #chat-log,
@@ -69,3 +101,17 @@
 }
 
 @include sprite.sheet($image: 'chatbox', $scale: 1.5, $selectors: #chat-frame);
+
+@media (--sm) {
+    #chat {
+        bottom: 6.5em;
+        left: 0.4em;
+
+        width: 18em;
+        font-size: 0.82em;
+    }
+
+    #chat-input {
+        width: 16.5em;
+    }
+}

@@ -20,6 +20,7 @@ import Crafting from '../menu/crafting';
 import LootBag from '../menu/lootbag';
 import Welcome from '../menu/welcome';
 import Quest from '../menu/quest';
+import QuickSlots from '../menu/quickslots';
 
 import { Modules, Opcodes, Packets } from '@kaetram/common/network';
 
@@ -49,6 +50,7 @@ export default class MenuController {
     private lootBag: LootBag;
     private welcome: Welcome;
     private quest: Quest;
+    private quickSlots: QuickSlots;
 
     public header: Header;
 
@@ -75,6 +77,7 @@ export default class MenuController {
         this.lootBag = new LootBag(this.inventory);
         this.welcome = new Welcome(game);
         this.quest = new Quest(game.player);
+        this.quickSlots = new QuickSlots(game.player);
 
         this.menus = {
             inventory: this.inventory,
@@ -125,6 +128,9 @@ export default class MenuController {
         this.lootBag.onSelect(this.handleLootBagSelect.bind(this));
 
         this.quest.onAccept(this.handleQuestAccept.bind(this));
+        this.quickSlots.onSelect(this.handleAbility.bind(this));
+        this.quickSlots.onItemSelect(this.handleQuickSlotItem.bind(this));
+        this.inventory.onHotbarDrop(this.handleInventoryHotbarDrop.bind(this));
 
         this.load();
     }
@@ -198,6 +204,10 @@ export default class MenuController {
 
     public getInventory(): Inventory {
         return this.inventory;
+    }
+
+    public getQuickSlots(): QuickSlots {
+        return this.quickSlots;
     }
 
     /**
@@ -346,6 +356,19 @@ export default class MenuController {
             fromIndex,
             value
         });
+    }
+
+    private handleInventoryHotbarDrop(index: number, _slotElement: HTMLElement, hotbarIndex: number): void {
+        let slot = this.inventory.getShortcutInfo(index),
+            targetIndex = hotbarIndex;
+
+        if (!slot || targetIndex < 0) return;
+
+        this.quickSlots.setItem(targetIndex, slot.key, slot.name);
+    }
+
+    private handleQuickSlotItem(key: string): boolean {
+        return this.inventory.useItemByKey(key);
     }
 
     /**

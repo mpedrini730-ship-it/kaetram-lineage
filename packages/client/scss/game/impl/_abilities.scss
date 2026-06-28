@@ -2,116 +2,169 @@
 
 #ability-shortcut {
     position: absolute;
-    margin-left: 40%;
+    bottom: 0.75em;
+    left: 50%;
+    z-index: 5;
+
+    display: grid;
+    grid-template-columns: repeat(4, 3.15em);
+    grid-template-rows: repeat(2, 3.15em);
+    gap: 0.32em;
+
+    box-sizing: border-box;
+    width: auto;
+    min-width: 14.7em;
+    height: auto;
+    padding: 0.55em 0.62em 0.65em;
+
     opacity: 0;
-    transition: opacity 2s;
+    background:
+        linear-gradient(180deg, rgb(255 244 191 / 12%), rgb(12 10 8 / 86%)),
+        radial-gradient(circle at 50% 0, rgb(180 136 57 / 22%), transparent 65%),
+        rgb(16 15 14 / 88%);
+    border: 0.0625em solid #b98f45;
+    border-radius: 0.375em;
+    box-shadow:
+        inset 0 0 0 0.0625em rgb(255 231 154 / 22%),
+        inset 0 -0.45em 1em rgb(0 0 0 / 45%),
+        0 0.35em 1.2em rgb(0 0 0 / 70%);
+    transform: translateX(-50%);
+    transition: opacity 0.35s ease;
+}
 
-    ul {
-        overflow: hidden;
+.ability-quickslot {
+    position: relative;
 
-        width: 128%;
-        margin-left: 7%;
-        padding: 0;
+    box-sizing: border-box;
+    width: 3.15em;
+    height: 3.15em;
 
-        list-style-type: none;
+    background-color: rgb(8 8 9 / 78%);
+    background-repeat: no-repeat;
+    border: 0.0625em solid #806229;
+    border-radius: 0.25em;
+    box-shadow:
+        inset 0 0 0 0.125em rgb(255 220 139 / 9%),
+        inset 0 0.45em 0.75em rgb(255 255 255 / 6%),
+        inset 0 -0.45em 0.9em rgb(0 0 0 / 60%);
 
-        li {
-            float: left;
-            margin-top: 1%;
-            margin-right: 4%;
-        }
+    &::after {
+        content: attr(data-hotkey);
+
+        pointer-events: none;
+
+        position: absolute;
+        right: 0.25em;
+        bottom: 0.15em;
+
+        font-size: 0.8em;
+        line-height: 1;
+        color: #e8c36b;
+        text-shadow: 0 0.0625em 0.125em black;
+    }
+
+    &:hover {
+        border-color: #dfba65;
+        box-shadow:
+            inset 0 0 0 0.125em rgb(255 239 184 / 16%),
+            0 0 0.75em rgb(212 160 65 / 40%);
     }
 }
 
-.ability-quickslot {
-    position: absolute;
-    width: 1em;
-    height: 1em;
+.quickslot-item {
+    background-position: center;
+    background-size: 82%;
 }
 
-#ability-quickslot1 {
-    top: 0.125em;
-    left: 0.5625em;
+.quickslot-used {
+    animation: quickslot-used 0.28s ease-out;
 }
 
-#ability-quickslot2 {
-    top: 0.125em;
-    left: 1.9375em;
+.quickslot-invalid {
+    animation: quickslot-invalid 0.28s ease-out;
 }
 
-#ability-quickslot3 {
-    top: 0.125em;
-    left: 3.3125em;
+@keyframes quickslot-used {
+    0% {
+        box-shadow:
+            inset 0 0 0 0.125em rgb(255 240 180 / 45%),
+            0 0 0.2em rgb(255 217 112 / 40%);
+    }
+
+    45% {
+        transform: translateY(-0.06em) scale(1.06);
+        box-shadow:
+            inset 0 0 0 0.125em rgb(255 250 220 / 70%),
+            0 0 1.1em rgb(255 196 73 / 80%);
+    }
+
+    100% {
+        transform: none;
+    }
 }
 
-#ability-quickslot4 {
-    top: 0.125em;
-    left: 4.6875em;
-}
+@keyframes quickslot-invalid {
+    0%,
+    100% {
+        transform: none;
+    }
 
-#ability-shortcut {
-    bottom: 0.3125em;
+    35% {
+        transform: translateX(-0.08em);
+        box-shadow: 0 0 0.9em rgb(220 72 62 / 70%);
+    }
 
-    width: 12.5em;
-    height: 2.5em;
-
-    background-image: url('/img/interface/skillslots.png');
-    background-size: calc(width('skillslots'));
-}
-
-.ability-quickslot {
-    position: absolute;
-    width: 4em;
-    height: 4em;
-    margin-top: 0.125em;
+    70% {
+        transform: translateX(0.08em);
+    }
 }
 
 .quickslot-icon-intimidate {
     background-image: url('/img/interface/abilityicons.png');
-    background-position: 0 0.0625em;
-    background-size: calc(width('abilityicons') * 0.25rem);
+    background-position: 0 0;
+    background-size: calc(width('abilityicons') * 0.196875rem);
 }
 
 .quickslot-icon-run {
     background-image: url('/img/interface/abilityicons.png');
-    background-position: -4em 0.0625em;
-    background-size: calc(width('abilityicons') * 0.25rem);
+    background-position: -3.15em 0;
+    background-size: calc(width('abilityicons') * 0.196875rem);
 }
 
 .quickslot-icon-awareness {
     background-image: url('/img/interface/abilityicons.png');
-    background-position: -8em 0.0625em;
-    background-size: calc(width('abilityicons') * 0.25rem);
+    background-position: -6.3em 0;
+    background-size: calc(width('abilityicons') * 0.196875rem);
 }
 
 .quickslot-icon-dualistsmark {
     background-image: url('/img/interface/abilityicons.png');
-    background-position: -12em 0.0625em;
-    background-size: calc(width('abilityicons') * 0.25rem);
+    background-position: -9.45em 0;
+    background-size: calc(width('abilityicons') * 0.196875rem);
 }
 
 .quickslot-icon-hotshot {
     background-image: url('/img/interface/abilityicons.png');
-    background-position: -16em 0.0625em;
-    background-size: calc(width('abilityicons') * 0.25rem);
+    background-position: -12.6em 0;
+    background-size: calc(width('abilityicons') * 0.196875rem);
 }
 
 .quickslot-icon-thickskin {
     background-image: url('/img/interface/abilityicons.png');
-    background-position: -20em 0.0625em;
-    background-size: calc(width('abilityicons') * 0.25rem);
+    background-position: -15.75em 0;
+    background-size: calc(width('abilityicons') * 0.196875rem);
 }
 
 .quickslot-icon-precognition {
     background-image: url('/img/interface/abilityicons.png');
-    background-position: -24em 0.0625em;
-    background-size: calc(width('abilityicons') * 0.25rem);
+    background-position: -18.9em 0;
+    background-size: calc(width('abilityicons') * 0.196875rem);
 }
 
 .quickslot-icon-secretcalling {
     background-image: url('/img/interface/abilityicons.png');
-    background-position: -28em 0.0625em;
-    background-size: calc(width('abilityicons') * 0.25rem);
+    background-position: -22.05em 0;
+    background-size: calc(width('abilityicons') * 0.196875rem);
 }
 
 .quickslot-icon-intimidate,
@@ -123,11 +176,28 @@
 .quickslot-icon-precognition,
 .quickslot-icon-secretcalling {
     &:hover {
-        background-position-y: -3.75em;
+        background-position-y: -2.95em;
     }
 
     &:active,
     &.active {
-        background-position-y: -7.5em;
+        background-position-y: -5.9em;
+    }
+}
+
+@media (--sm) {
+    #ability-shortcut {
+        bottom: 3.05em;
+
+        grid-template-columns: repeat(4, 2.55em);
+        grid-template-rows: repeat(2, 2.55em);
+
+        min-width: 12em;
+        padding: 0.4em 0.5em;
+    }
+
+    .ability-quickslot {
+        width: 2.55em;
+        height: 2.55em;
     }
 }

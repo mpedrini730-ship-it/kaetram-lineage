@@ -24,6 +24,7 @@ import type { EquipmentData } from '@kaetram/common/network/impl/equipment';
 type AbilityCallback = (key: string, level: number, quickSlot: number) => void;
 type PoisonCallback = (status: boolean) => void;
 type ManaCallback = (mana: number, maxMana: number) => void;
+type SkillCallback = () => void;
 
 export default class Player extends Character {
     public serverId = -1;
@@ -71,6 +72,7 @@ export default class Player extends Character {
     private poisonCallback?: PoisonCallback;
     private abilityCallback?: AbilityCallback;
     private manaCallback?: ManaCallback;
+    private skillCallback?: SkillCallback;
 
     public constructor(instance: string, game: Game) {
         super(instance, Modules.EntityType.Player, game);
@@ -136,6 +138,8 @@ export default class Player extends Character {
 
     public loadSkills(skills: SkillData[]): void {
         for (let skill of skills) this.setSkill(skill);
+
+        this.skillCallback?.();
     }
 
     /**
@@ -703,6 +707,8 @@ export default class Player extends Character {
             level!,
             percentage!
         );
+
+        this.skillCallback?.();
     }
 
     /**
@@ -1067,5 +1073,9 @@ export default class Player extends Character {
 
     public onMana(callback: ManaCallback): void {
         this.manaCallback = callback;
+    }
+
+    public onSkill(callback: SkillCallback): void {
+        this.skillCallback = callback;
     }
 }

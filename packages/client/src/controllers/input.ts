@@ -281,6 +281,18 @@ export default class InputController {
                 break;
             }
 
+            case '1':
+            case '2':
+            case '3':
+            case '4':
+            case '5':
+            case '6':
+            case '7':
+            case '8': {
+                this.game.menu.getQuickSlots().trigger(parseInt(event.key) - 1);
+                return;
+            }
+
             case 't': {
                 target = this.game.entities.get(this.player.lastTarget);
 

@@ -12,6 +12,7 @@ import type { Bonuses, Enchantments, Stats } from '@kaetram/common/types/item';
 
 type SelectCallback = (opcode: Opcodes.Container, fromIndex: number, value?: number) => void;
 type BatchCallback = () => void;
+type HotbarDropCallback = (index: number, slot: SlotElement, hotbarIndex: number) => void;
 
 interface SlotElement extends HTMLElement {
     edible?: boolean;
@@ -37,6 +38,7 @@ export default class Inventory extends Menu {
 
     private selectCallback?: SelectCallback;
     private batchCallback?: BatchCallback;
+    private hotbarDropCallback?: HotbarDropCallback;
 
     public constructor(private actions: Actions) {
         super('#inventory', undefined, '#inventory-button');
@@ -314,7 +316,24 @@ export default class Inventory extends Menu {
         let fromIndex = clone?.dataset?.index,
             toIndex = target?.dataset?.index;
 
-        if (!fromIndex || !toIndex || fromIndex === toIndex) return;
+        if (!fromIndex) return;
+
+        let hotbarSlot = target.closest('.ability-quickslot');
+
+        if (hotbarSlot) {
+            let slot = this.getElement(parseInt(fromIndex));
+
+            if (!this.isEmpty(slot))
+                this.hotbarDropCallback?.(
+                    parseInt(fromIndex),
+                    slot,
+                    parseInt((hotbarSlot as HTMLElement).id.slice(-1)) - 1
+                );
+
+            return;
+        }
+
+        if (!toIndex || fromIndex === toIndex) return;
 
         this.swap(parseInt(fromIndex), parseInt(toIndex));
     }
@@ -407,6 +426,39 @@ export default class Inventory extends Menu {
         return -1;
     }
 
+    public getShortcutInfo(index: number): { key: string; name: string } | undefined {
+        let slot = this.getElement(index);
+
+        if (this.isEmpty(slot) || !slot.dataset.key) return;
+
+        return {
+            key: slot.dataset.key,
+            name: slot.name || slot.dataset.key
+        };
+    }
+
+    public useItemByKey(key: string): boolean {
+        for (let i = 0; i < this.list.children.length; i++) {
+            let slot = this.getElement(i);
+
+            if (slot.dataset.key !== key || this.isEmpty(slot)) continue;
+
+            if (slot.edible) {
+                this.selectCallback?.(Opcodes.Container.Select, i, 1);
+                return true;
+            }
+
+            if (slot.equippable || slot.interactable) {
+                this.selectCallback?.(Opcodes.Container.Select, i, 1);
+                return true;
+            }
+
+            return false;
+        }
+
+        return false;
+    }
+
     /**
      * Iterates through all the children of the inventory list
      * and returns the index and the element.
@@ -432,5 +484,9 @@ export default class Inventory extends Menu {
 
     public onBatch(callback: BatchCallback): void {
         this.batchCallback = callback;
+    }
+
+    public onHotbarDrop(callback: HotbarDropCallback): void {
+        this.hotbarDropCallback = callback;
     }
 }
