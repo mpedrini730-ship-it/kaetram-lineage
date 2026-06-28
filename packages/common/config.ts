@@ -57,6 +57,11 @@ export interface Config {
     saveInterval: number;
     messageLimit: number;
 
+    enableL2StyleClasses: boolean;
+    enableL2StyleFarm: boolean;
+    enableL2StyleQuests: boolean;
+    enableL2StyleNpcs: boolean;
+
     smtpHost: string;
     smtpPort: number;
     smtpUseSecure: boolean;
