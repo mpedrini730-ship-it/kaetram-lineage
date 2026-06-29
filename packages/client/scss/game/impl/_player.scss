@@ -194,7 +194,9 @@ _:future,
     border-radius: 0.22em;
     box-shadow:
         inset 0 0 0 0.0625em rgb(255 229 160 / 18%),
-        0 0.18em 0.5em rgb(0 0 0 / 52%);
+        0 0.18em 0.5em rgb(0 0 0 / 52%),
+        0 0 0.45em rgb(210 162 76 / 16%);
+    animation: active-buff-aura 2200ms ease-in-out infinite;
 }
 
 .active-buff-icon {
@@ -208,6 +210,7 @@ _:future,
     background-size: cover;
     border: 0.0625em solid rgb(255 228 152 / 34%);
     border-radius: 0.18em;
+    box-shadow: inset 0 0 0.5em rgb(255 234 174 / 14%);
 
     &::before {
         content: '';
@@ -217,6 +220,17 @@ _:future,
         border: 0.0625em solid rgb(255 248 210 / 30%);
         border-radius: 0.12em;
         box-shadow: inset 0 0 0.4em rgb(255 234 174 / 24%);
+    }
+}
+
+@keyframes active-buff-aura {
+    0%,
+    100% {
+        filter: drop-shadow(0 0 0.12em rgb(218 169 82 / 22%));
+    }
+
+    50% {
+        filter: drop-shadow(0 0 0.45em rgb(218 169 82 / 44%));
     }
 }
 

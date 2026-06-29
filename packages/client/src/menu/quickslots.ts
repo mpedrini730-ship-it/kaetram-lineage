@@ -1,6 +1,7 @@
 import { Opcodes } from '@kaetram/common/network';
 
 import { onDragDrop } from '../utils/press';
+import SkillEffectsController from './skill-effects';
 
 import type Player from '../entity/character/player/player';
 
@@ -65,6 +66,7 @@ export default class QuickSlots {
 
     private selectCallback?: SelectCallback;
     private itemSelectCallback?: ItemSelectCallback;
+    private skillEffects: SkillEffectsController;
 
     /**
      * The quick slots are used by the special abilities. This is the menu
@@ -73,6 +75,8 @@ export default class QuickSlots {
      */
 
     public constructor(private player: Player) {
+        this.skillEffects = new SkillEffectsController(this.player);
+
         this.player.onAbility(this.handleAbility.bind(this));
         this.player.onAbilityToggle(this.toggleAbility.bind(this));
 
@@ -211,7 +215,10 @@ export default class QuickSlots {
         if (active) element.classList.add('active');
         else element.classList.remove('active');
 
-        if (active) this.startCooldown(element, AbilityCooldowns[key]);
+        if (active) {
+            this.skillEffects.play(key);
+            this.startCooldown(element, AbilityCooldowns[key]);
+        }
     }
 
     /**
