@@ -95,9 +95,9 @@ export default class Combat {
      * @param target The target we are going to attack.
      */
 
-    public attack(target: Character): void {
+    public attack(target?: Character | null): void {
         // Cannot attack non-character targets. This is for extra safety.
-        if (!target.isCharacter()) return log.warning(`Invalid target for ${this.character.key}`);
+        if (!target?.isCharacter()) return log.warning(`Invalid target for ${this.character.key}`);
 
         // Already started, let the loop handle it.
         this.character.setTarget(target);
@@ -124,20 +124,14 @@ export default class Combat {
      */
 
     private handleLoop(): void {
+        let target = this.character.target;
+
         // No target or target is dead, stop combat.
-        if (
-            !this.character.hasTarget() ||
-            this.character.target?.isDead() ||
-            this.character.teleporting
-        )
+        if (!target || target.isDead() || this.character.teleporting)
             return this.stop();
 
         // Prevent combat loop from persisting during PVP flag changes.
-        if (
-            this.character.isPlayer() &&
-            this.character.target?.isPlayer() &&
-            !this.character.target!.pvp
-        )
+        if (this.character.isPlayer() && target.isPlayer() && !target.pvp)
             return this.stop();
 
         this.loopCallback?.(this.lastAttack);
@@ -149,9 +143,9 @@ export default class Combat {
 
             this.character.stopMovement();
 
-            let hit = this.createHit();
+            let hit = this.createHit(target);
 
-            this.sendAttack(hit);
+            this.sendAttack(hit, target);
 
             this.lastAttack = Date.now();
 
@@ -163,12 +157,8 @@ export default class Combat {
             this.character.follow();
             this.lastFollow = Date.now();
 
-            if (this.shouldTeleportNearby())
-                this.character.setPosition(
-                    this.character.target!.x,
-                    this.character.target!.y,
-                    false
-                );
+            if (this.shouldTeleportNearby(target))
+                this.character.setPosition(target.x, target.y, false);
         }
     }
 
@@ -190,23 +180,25 @@ export default class Combat {
      * is attacking their target.
      */
 
-    private sendAttack(hit: Hit): void {
+    private sendAttack(hit: Hit, target = this.character.target): void {
+        if (!target) return this.stop();
+
         // Ranged combat depends on when the projectile connects with the target.
-        if (this.character.isRanged()) return this.sendRangedAttack(hit);
+        if (this.character.isRanged()) return this.sendRangedAttack(hit, target);
 
         this.character.sendToRegions(
             new CombatPacket(Opcodes.Combat.Hit, {
                 instance: this.character.instance,
-                target: this.character.target!.instance,
+                target: target.instance,
                 hit: hit.serialize()
             })
         );
 
         // Handle combat damage here since melee is instant.
-        this.character.target?.hit(hit.getDamage(), this.character, hit.aoe);
+        target.hit(hit.getDamage(), this.character, hit.aoe);
 
         // Apply effects based on hit types.
-        this.character.target?.addStatusEffect(hit);
+        target.addStatusEffect(hit);
     }
 
     /**
@@ -216,13 +208,15 @@ export default class Combat {
      * @param hit Information about the projectile.
      */
 
-    private sendRangedAttack(hit: Hit): void {
+    private sendRangedAttack(hit: Hit, target = this.character.target): void {
+        if (!target) return this.stop();
+
         // Only archery based weapons check for arrows.
         if (!this.character.isMagic() && !this.character.hasArrows()) return this.stop();
 
         let projectile = this.character.world.entities.spawnProjectile(
             this.character,
-            this.character.target!,
+            target,
             hit
         );
 
@@ -238,24 +232,23 @@ export default class Combat {
      */
 
     public useAbilityHit(options: AbilityHitOptions = {}): boolean {
+        let target = this.character.target;
+
         if (
-            !this.character.hasTarget() ||
-            this.character.target?.isDead() ||
+            !target ||
+            target.isDead() ||
             this.character.teleporting ||
             this.character.isStunned()
         )
             return false;
 
-        if (
-            options.range !== undefined &&
-            this.character.getDistance(this.character.target!) > options.range
-        )
+        if (options.range !== undefined && this.character.getDistance(target) > options.range)
             return false;
 
         let hitType = options.hitType || this.character.getDamageType(),
             damage = Formulas.getDamage(
                 this.character,
-                this.character.target!,
+                target,
                 hitType === Modules.Hits.Critical
             );
 
@@ -277,7 +270,8 @@ export default class Combat {
                 options.magic ?? this.character.isMagic(),
                 options.archery ?? this.character.isArcher(),
                 options.attackStyle ?? this.character.getAttackStyle()
-            )
+            ),
+            target
         );
 
         this.lastAttack = Date.now();
@@ -292,14 +286,14 @@ export default class Combat {
      * @returns A new hit object with the damage.
      */
 
-    private createHit(): Hit {
+    private createHit(target: Character): Hit {
         let damageType = this.character.getDamageType();
 
         return new Hit(
             damageType,
             Formulas.getDamage(
                 this.character,
-                this.character.target!,
+                target,
                 damageType === Modules.Hits.Critical
             ),
             this.character.isRanged(),
@@ -350,13 +344,13 @@ export default class Combat {
      * @returns Whether the character is a mob and it hasn't moved in the last 5 seconds.
      */
 
-    private shouldTeleportNearby(): boolean {
+    private shouldTeleportNearby(target: Character): boolean {
         if (!this.character.isMob()) return false;
 
         if (this.character.isStunned() || this.character.isDead()) return false;
 
         // Prevent teleporting when differences in plateau exist.
-        if (this.character.plateauLevel !== this.character.target?.plateauLevel) return false;
+        if (this.character.plateauLevel !== target.plateauLevel) return false;
 
         return Date.now() - this.character.lastMovement > 5000;
     }

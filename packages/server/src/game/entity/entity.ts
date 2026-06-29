@@ -117,7 +117,9 @@ abstract class Entity {
      * @returns The approximate distance in tiles between entities.
      */
 
-    public getDistance(entity: Entity): number {
+    public getDistance(entity: Entity | undefined | null): number {
+        if (!entity) return Number.POSITIVE_INFINITY;
+
         return Math.abs(this.x - entity.x) + Math.abs(this.y - entity.y);
     }
 
@@ -159,7 +161,9 @@ abstract class Entity {
      * @returns Whether the `entity` parameter is `distance` or closer to our entity.
      */
 
-    protected isNear(entity: Entity, distance: number): boolean {
+    protected isNear(entity: Entity | undefined | null, distance: number): boolean {
+        if (!entity) return false;
+
         let dx = Math.abs(this.x - entity.x),
             dy = Math.abs(this.y - entity.y);
 
@@ -172,7 +176,7 @@ abstract class Entity {
      * @returns Whether the distance of the entity we are checking is at MOST 1 block away.
      */
 
-    public isAdjacent(entity: Entity): boolean {
+    public isAdjacent(entity: Entity | undefined | null): boolean {
         return this.getDistance(entity) < 2;
     }
 
@@ -182,7 +186,9 @@ abstract class Entity {
      * @returns That the entity is either up, right, left, or down of this entity object.
      */
 
-    public isNonDiagonal(entity: Entity): boolean {
+    public isNonDiagonal(entity: Entity | undefined | null): boolean {
+        if (!entity) return false;
+
         return this.isAdjacent(entity) && !(entity.x !== this.x && entity.y !== this.y);
     }
 

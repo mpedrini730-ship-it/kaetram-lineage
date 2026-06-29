@@ -432,13 +432,15 @@ export default abstract class Character extends Entity {
         // If the character is stunned, we stop.
         if (this.isStunned()) return;
 
+        let targetInstance = target?.instance || this.target?.instance;
+
         // If no target is specified and we don't have a target, we stop.
-        if (!target && !this.hasTarget()) return;
+        if (!targetInstance) return;
 
         this.sendToRegions(
             new MovementPacket(Opcodes.Movement.Follow, {
                 instance: this.instance,
-                target: target?.instance || this.target!.instance
+                target: targetInstance
             })
         );
     }
@@ -821,17 +823,19 @@ export default abstract class Character extends Entity {
      */
 
     public isNearTarget(): boolean {
+        if (!this.target) return false;
+
         /**
          * A target can only be attacked through range if it's on the same plateau level or
          * a lower one. This prevents players from sniping mobs on higher levels.
          */
         if (this.isRanged())
             return (
-                this.getDistance(this.target!) <= this.attackRange &&
-                this.plateauLevel >= this.target!.plateauLevel
+                this.getDistance(this.target) <= this.attackRange &&
+                this.plateauLevel >= this.target.plateauLevel
             );
 
-        return this.isAdjacent(this.target!);
+        return this.isAdjacent(this.target);
     }
 
     /**
@@ -962,7 +966,9 @@ export default abstract class Character extends Entity {
      * @param target Character object that we are targeting.
      */
 
-    public setTarget(target: Character): void {
+    public setTarget(target?: Character | null): void {
+        if (!target) return this.clearTarget();
+
         this.target = target;
     }
 
