@@ -1,0 +1,51 @@
+{
+    "name": "Primeiros Passos",
+    "description": "Um chamado simples para novos aventureiros.|O mentor da cidade quer confirmar se você está pronto para seguir além dos muros. Derrote alguns ratos nos arredores e retorne para receber sua primeira marca de progresso.",
+    "rewards": ["250 moedas de ouro", "5 Poções de Vida"],
+    "stages": {
+        "0": {
+            "task": "talk",
+            "npc": "coder",
+            "text": [
+                "Você sobreviveu ao treinamento inicial. Bom sinal.",
+                "Agora começa a verdadeira jornada.",
+                "Antes de liberar caminhos mais perigosos, preciso ver se você consegue lidar com ameaças simples.",
+                "Vá aos arredores da cidade e derrote 5 ratos.",
+                "Depois volte até mim para registrarmos seus primeiros passos."
+            ],
+            "completedText": [
+                "Derrote 5 ratos nos arredores da cidade e volte até mim.",
+                "Todo grande aventureiro começa com uma tarefa simples."
+            ]
+        },
+        "1": {
+            "task": "kill",
+            "mob": ["rat"],
+            "mobCountRequirement": 5
+        },
+        "2": {
+            "task": "talk",
+            "npc": "coder",
+            "text": [
+                "Muito bem. Você já entende o suficiente para seguir a trilha dos aventureiros.",
+                "Guarde esta pequena recompensa.",
+                "Em breve, novos caminhos poderão se abrir para você."
+            ],
+            "itemRewards": [
+                {
+                    "key": "gold",
+                    "count": 250
+                },
+                {
+                    "key": "flask",
+                    "count": 5
+                }
+            ],
+            "popup": {
+                "title": "Missão concluída!",
+                "text": "@green@Você concluiu @crimson@Primeiros Passos@green@. Recebeu @crimson@250@green@ moedas de ouro e @crimson@5@green@ Poções de Vida!",
+                "colour": "#33cc33"
+            }
+        }
+    }
+}

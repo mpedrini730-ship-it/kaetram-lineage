@@ -19,6 +19,7 @@ import ricksroll from './ricksroll';
 import codersglitch from './codersglitch';
 import codersglitch2 from './codersglitch2';
 import codersfallacy from './codersfallacy';
+import firststeps from './firststeps';
 
 export default {
     tutorial,
@@ -41,5 +42,6 @@ export default {
     ricksroll,
     codersglitch,
     codersglitch2,
-    codersfallacy
+    codersfallacy,
+    firststeps
 };
