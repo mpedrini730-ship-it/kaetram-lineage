@@ -30,7 +30,7 @@ import type Menu from '../menu/menu';
 
 export default class MenuController {
     private actions: Actions = new Actions();
-    private warp: Warp = new Warp();
+    private warp: Warp;
     private crafting: Crafting;
 
     private inventory: Inventory;
@@ -59,6 +59,7 @@ export default class MenuController {
     public menus: { [key: string]: Menu };
 
     public constructor(private game: Game) {
+        this.warp = new Warp(game.player);
         this.crafting = new Crafting(game.player);
         this.inventory = new Inventory(this.actions);
         this.bank = new Bank(this.inventory);

@@ -12,15 +12,407 @@
     margin: auto;
 
     background-repeat: no-repeat;
+    color: #f4e7c4;
+    overflow: visible;
+    text-shadow: 0 1px 2px #000;
+
+    &::after {
+        content: 'Mapa do Mundo';
+
+        position: absolute;
+        top: -1.9em;
+        left: 50%;
+
+        padding: 0.22em 1.2em;
+
+        border: 1px solid rgba(218, 174, 88, 0.72);
+        background: rgba(45, 27, 55, 0.9);
+        color: #ffd77a;
+        font-size: 0.84em;
+        font-weight: 700;
+        text-transform: uppercase;
+        transform: translateX(-50%);
+        box-shadow: 0 0.2em 0.55em rgba(0, 0, 0, 0.38);
+        pointer-events: none;
+    }
 }
 
 .map-button {
     position: absolute;
+    z-index: 3;
     background-position-y: 0;
 }
 
 .warp-button {
     position: absolute;
+}
+
+.map-area-list,
+.map-legend,
+.map-teleport-info {
+    position: absolute;
+    z-index: 2;
+
+    border: 1px solid rgba(213, 171, 91, 0.72);
+    background:
+        linear-gradient(180deg, rgba(64, 41, 83, 0.92), rgba(31, 23, 42, 0.92)),
+        rgba(30, 24, 36, 0.9);
+    box-shadow:
+        inset 0 0 0 1px rgba(255, 238, 183, 0.1),
+        0 0.25em 0.7em rgba(0, 0, 0, 0.38);
+}
+
+.map-area-list {
+    top: 0.1em;
+    left: -11.9em;
+
+    box-sizing: border-box;
+    width: 11em;
+    padding: 0.7em 0.72em 0.78em;
+
+    h3 {
+        margin: 0 0 0.48em;
+
+        color: #ffd77a;
+        font-size: 0.86em;
+        font-weight: 700;
+        letter-spacing: 0;
+        text-align: center;
+        text-transform: uppercase;
+    }
+
+    ul {
+        display: grid;
+        gap: 0.34em;
+
+        max-height: 13.2em;
+        margin: 0;
+        padding: 0 0.24em 0 0;
+        overflow-x: hidden;
+        overflow-y: auto;
+
+        list-style: none;
+        scrollbar-color: rgba(214, 169, 91, 0.82) rgba(25, 19, 32, 0.72);
+        scrollbar-width: thin;
+
+        &::-webkit-scrollbar {
+            width: 0.42em;
+        }
+
+        &::-webkit-scrollbar-track {
+            border: 1px solid rgba(152, 118, 63, 0.28);
+            background: rgba(24, 18, 31, 0.72);
+        }
+
+        &::-webkit-scrollbar-thumb {
+            border: 1px solid rgba(255, 229, 159, 0.34);
+            background: linear-gradient(180deg, #d8ad5e, #80602d);
+        }
+    }
+
+    li {
+        min-width: 0;
+    }
+}
+
+.map-area-button {
+    display: flex;
+    align-items: center;
+    gap: 0.56em;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 2.72em;
+    padding: 0.48em 0.56em;
+
+    border: 1px solid rgba(180, 134, 67, 0.68);
+    background:
+        linear-gradient(180deg, rgba(82, 54, 98, 0.88), rgba(37, 27, 48, 0.92)),
+        rgba(31, 25, 38, 0.92);
+    color: #f8edd2;
+    cursor: default;
+    font: inherit;
+    font-size: 0.78em;
+    line-height: 1.15;
+    text-align: left;
+    text-shadow: inherit;
+    white-space: nowrap;
+
+    &:not(:disabled) {
+        cursor: pointer;
+
+        &:hover,
+        &:focus-visible {
+            border-color: rgba(255, 216, 125, 0.92);
+            background:
+                linear-gradient(180deg, rgba(109, 73, 112, 0.92), rgba(51, 35, 56, 0.94)),
+                rgba(42, 30, 49, 0.96);
+            color: #fff4cf;
+            outline: none;
+            box-shadow:
+                inset 0 0 0 1px rgba(255, 238, 183, 0.16),
+                0 0 0.45em rgba(255, 190, 84, 0.22);
+        }
+    }
+
+    &:disabled {
+        border-color: rgba(109, 92, 116, 0.58);
+        background:
+            linear-gradient(180deg, rgba(54, 47, 60, 0.82), rgba(30, 27, 34, 0.9)),
+            rgba(27, 24, 31, 0.92);
+        color: #c6b9c8;
+        opacity: 0.9;
+    }
+}
+
+.map-area-text {
+    display: grid;
+    min-width: 0;
+
+    strong,
+    small {
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    strong {
+        color: inherit;
+        font-weight: 700;
+        letter-spacing: 0;
+    }
+
+    small {
+        margin-top: 0.18em;
+
+        color: #cfbfdf;
+        font-size: 0.74em;
+        line-height: 1;
+        text-transform: uppercase;
+    }
+}
+
+.map-area-button.is-unlocked {
+    small {
+        color: #8dff9d;
+    }
+}
+
+.map-legend {
+    right: 0;
+    bottom: -2.45em;
+    left: 0;
+
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.52em;
+
+    box-sizing: border-box;
+    min-height: 1.72em;
+    padding: 0.24em 0.58em;
+    overflow: hidden;
+
+    > strong {
+        flex: 0 0 auto;
+
+        color: #ffd77a;
+        font-size: 0.62em;
+        line-height: 1;
+        text-transform: uppercase;
+        white-space: nowrap;
+    }
+
+    span {
+        display: inline-flex;
+        flex: 0 0 auto;
+        align-items: center;
+        gap: 0.22em;
+
+        color: #efe3c6;
+        font-size: 0.58em;
+        line-height: 1;
+        white-space: nowrap;
+    }
+
+    .map-dot {
+        width: 0.52em;
+        height: 0.52em;
+        box-shadow: 0 0 0.28em currentcolor;
+    }
+}
+
+.map-teleport-info {
+    top: 0.1em;
+    right: -11.25em;
+
+    box-sizing: border-box;
+    width: 10.4em;
+    min-height: 13.2em;
+    padding: 0.7em 0.78em;
+
+    h3 {
+        margin: 0 0 0.54em;
+
+        color: #ffd77a;
+        font-size: 0.78em;
+        font-weight: 700;
+        letter-spacing: 0;
+        text-align: center;
+        text-transform: uppercase;
+    }
+
+    p {
+        margin: 0 0 0.62em;
+
+        color: #f3e7cc;
+        font-size: 0.64em;
+        line-height: 1.32;
+        text-align: center;
+    }
+
+    ul {
+        display: grid;
+        gap: 0.42em;
+
+        margin: 0;
+        padding: 0;
+
+        list-style: none;
+    }
+
+    li {
+        position: relative;
+
+        padding-left: 0.9em;
+
+        color: #d8c9e4;
+        font-size: 0.58em;
+        line-height: 1.28;
+
+        &::before {
+            content: '';
+
+            position: absolute;
+            top: 0.43em;
+            left: 0;
+
+            width: 0.38em;
+            height: 0.38em;
+
+            border: 1px solid rgba(255, 238, 183, 0.5);
+            border-radius: 50%;
+            background: #d8ad5e;
+            box-shadow: 0 0 0.22em rgba(216, 173, 94, 0.7);
+        }
+    }
+}
+
+.map-dot {
+    display: inline-block;
+    flex: 0 0 auto;
+
+    width: 0.56em;
+    height: 0.56em;
+
+    border: 1px solid rgba(255, 245, 210, 0.62);
+    border-radius: 50%;
+    box-shadow: 0 0 0.3em currentcolor;
+}
+
+.map-dot-town,
+.map-dot-npc {
+    color: #5de283;
+    background: #5de283;
+}
+
+.map-dot-monster {
+    color: #e94f4f;
+    background: #e94f4f;
+}
+
+.map-dot-shop {
+    color: #b9b9b9;
+    background: #b9b9b9;
+}
+
+.map-dot-you {
+    color: #ffd761;
+    background: #ffd761;
+}
+
+.map-dot-warp {
+    color: #60a8ff;
+    background: #60a8ff;
+}
+
+.map-dot-quest {
+    color: #c978ff;
+    background: #c978ff;
+}
+
+.map-dot-boss {
+    color: #ff4f1f;
+    background: #ff4f1f;
+}
+
+.map-dot-pvp {
+    color: #8f111b;
+    background: #8f111b;
+}
+
+.map-dot-level {
+    color: #66d6ff;
+    background: #66d6ff;
+}
+
+.map-dot-farm {
+    color: #83e35b;
+    background: #83e35b;
+}
+
+.map-dot-farm-advanced {
+    color: #43d2a8;
+    background: #43d2a8;
+}
+
+.map-dot-siege {
+    color: #d9a147;
+    background: #d9a147;
+}
+
+#map-player-marker {
+    position: absolute;
+    z-index: 5;
+
+    width: 0.58em;
+    height: 0.58em;
+
+    border: 1px solid #fff3a2;
+    border-radius: 50%;
+    background: #ffd761;
+    box-shadow:
+        0 0 0 0.14em rgba(255, 215, 97, 0.16),
+        0 0 0.48em rgba(255, 215, 97, 0.78);
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    animation: map-player-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes map-player-pulse {
+    0%,
+    100% {
+        box-shadow:
+            0 0 0 0.14em rgba(255, 215, 97, 0.18),
+            0 0 0.42em rgba(255, 215, 97, 0.72);
+    }
+
+    50% {
+        box-shadow:
+            0 0 0 0.28em rgba(255, 215, 97, 0.08),
+            0 0 0.62em rgba(255, 215, 97, 0.88);
+    }
 }
 
 @include sprite.sheet(
@@ -79,5 +471,32 @@
 @media (--portrait) {
     #map-frame {
         font-size: 0.875em;
+    }
+
+    .map-area-list {
+        left: -11.05em;
+
+        width: 10.2em;
+    }
+
+    .map-area-button {
+        min-height: 2.46em;
+        font-size: 0.68em;
+    }
+
+    .map-legend {
+        left: 0;
+
+        gap: 0.48em;
+
+        span {
+            font-size: 0.56em;
+        }
+    }
+
+    .map-teleport-info {
+        right: -10.75em;
+
+        width: 9.9em;
     }
 }

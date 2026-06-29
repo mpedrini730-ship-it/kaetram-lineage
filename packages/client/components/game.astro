@@ -438,12 +438,141 @@
         </div>
 
         <div id="map-frame">
+            <aside class="map-area-list" aria-label="Areas importantes">
+                <h3>Regioes</h3>
+                <ul>
+                    <li>
+                        <button
+                            class="map-area-button"
+                            type="button"
+                            disabled
+                            title="Status: Em breve. Destino ainda nao configurado no servidor."
+                        >
+                            <span class="map-dot map-dot-town"></span>
+                            <span class="map-area-text">
+                                <strong>TOWN - GIRAN</strong>
+                                <small>EM BREVE</small>
+                            </span>
+                        </button>
+                    </li>
+                    <li>
+                        <button
+                            class="map-area-button"
+                            type="button"
+                            disabled
+                            title="Status: Indisponivel. Aguardando warp real de progressao."
+                        >
+                            <span class="map-dot map-dot-level"></span>
+                            <span class="map-area-text">
+                                <strong>AREA DE UP</strong>
+                                <small>INDISPONIVEL</small>
+                            </span>
+                        </button>
+                    </li>
+                    <li>
+                        <button
+                            class="map-area-button"
+                            type="button"
+                            disabled
+                            title="Status: Em breve. Recompensa: farm iniciante."
+                        >
+                            <span class="map-dot map-dot-farm"></span>
+                            <span class="map-area-text">
+                                <strong>AREA FARM 1</strong>
+                                <small>EM BREVE</small>
+                            </span>
+                        </button>
+                    </li>
+                    <li>
+                        <button
+                            class="map-area-button"
+                            type="button"
+                            disabled
+                            title="Status: Em breve. Recompensa: farm avancado."
+                        >
+                            <span class="map-dot map-dot-farm-advanced"></span>
+                            <span class="map-area-text">
+                                <strong>AREA FARM 2</strong>
+                                <small>EM BREVE</small>
+                            </span>
+                        </button>
+                    </li>
+                    <li>
+                        <button
+                            class="map-area-button"
+                            type="button"
+                            disabled
+                            title="Status: Em breve. Area de risco e recompensa."
+                        >
+                            <span class="map-dot map-dot-pvp"></span>
+                            <span class="map-area-text">
+                                <strong>AREA PVP</strong>
+                                <small>EM BREVE</small>
+                            </span>
+                        </button>
+                    </li>
+                    <li>
+                        <button
+                            class="map-area-button"
+                            type="button"
+                            disabled
+                            title="Status: Em breve. Chefes e eventos futuros."
+                        >
+                            <span class="map-dot map-dot-boss"></span>
+                            <span class="map-area-text">
+                                <strong>AREA BOSS</strong>
+                                <small>EM BREVE</small>
+                            </span>
+                        </button>
+                    </li>
+                    <li>
+                        <button
+                            class="map-area-button"
+                            type="button"
+                            disabled
+                            title="Status: Em breve. Conteudo de guerra futura."
+                        >
+                            <span class="map-dot map-dot-siege"></span>
+                            <span class="map-area-text">
+                                <strong>SIEGE ZONE</strong>
+                                <small>EM BREVE</small>
+                            </span>
+                        </button>
+                    </li>
+                </ul>
+            </aside>
+
             <div id="warp0" class="map-button"></div>
             <div id="warp1" class="map-button"></div>
             <div id="warp2" class="map-button"></div>
             <div id="warp3" class="map-button"></div>
             <div id="warp4" class="map-button"></div>
             <div id="warp5" class="map-button"></div>
+
+            <div id="map-player-marker" title="Voce"></div>
+
+            <aside class="map-teleport-info" aria-label="Informacoes de teleporte">
+                <h3>Infos Teleport</h3>
+                <p>Complete missoes para liberar teleports especiais.</p>
+                <ul>
+                    <li>Rotas basicas podem ficar disponiveis normalmente.</li>
+                    <li>Areas especiais podem exigir missao concluida.</li>
+                    <li>Regioes avancadas serao liberadas futuramente.</li>
+                    <li>Fale com NPCs e acompanhe sua progressao.</li>
+                </ul>
+            </aside>
+
+            <div class="map-legend" aria-label="Legenda do mapa">
+                <strong>Legenda</strong>
+                <span><i class="map-dot map-dot-npc"></i>NPC</span>
+                <span><i class="map-dot map-dot-monster"></i>Monstro</span>
+                <span><i class="map-dot map-dot-shop"></i>Loja</span>
+                <span><i class="map-dot map-dot-you"></i>Voce</span>
+                <span><i class="map-dot map-dot-warp"></i>Teleporte</span>
+                <span><i class="map-dot map-dot-quest"></i>Quest</span>
+                <span><i class="map-dot map-dot-boss"></i>Boss</span>
+                <span><i class="map-dot map-dot-pvp"></i>PvP</span>
+            </div>
 
             <div id="close-map-frame" class="close-container"></div>
         </div>
