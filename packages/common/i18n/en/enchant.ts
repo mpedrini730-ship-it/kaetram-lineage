@@ -1,7 +1,7 @@
 export default {
-    NO_ITEM_SELECTED: 'You have not selected an item to enchant.',
-    CANNOT_ENCHANT: 'The item you have selected cannot be enchanted.',
-    NO_SHARD: 'You must provide a shard to enchant an item.',
-    FAILED_ENCHANT: 'You tried enchanting but nothing happened.',
-    SUCCESSFUL_ENCHANT: 'You successfully enchanted your item.'
+    NO_ITEM_SELECTED: 'Você não selecionou um item para encantar.',
+    CANNOT_ENCHANT: 'O item selecionado não pode ser encantado.',
+    NO_SHARD: 'Você precisa usar um fragmento para encantar o item.',
+    FAILED_ENCHANT: 'Você tentou encantar, mas nada aconteceu.',
+    SUCCESSFUL_ENCHANT: 'Seu item foi encantado com sucesso.'
 } as const;

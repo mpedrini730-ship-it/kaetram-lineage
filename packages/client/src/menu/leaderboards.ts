@@ -33,8 +33,8 @@ export default class Leaderboards extends Menu {
 
     // Search elements available (key is the search URL term, value is the name displayed).
     private searchElements: SearchElement[] = [
-        { name: 'Total Experience', key: '', type: '' },
-        { name: 'PVP Kills', key: 'pvp', type: 'pvp' }
+        { name: 'Experiência Total', key: '', type: '' },
+        { name: 'Abates PvP', key: 'pvp', type: 'pvp' }
     ];
     private availableMobs: { [key: string]: string } = {};
 

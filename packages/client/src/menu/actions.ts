@@ -98,32 +98,32 @@ export default class Actions extends Menu {
             enchantmentsDiv.id = 'action-description-enchantments';
 
             // Apply the attack stats to the attack div.
-            attack.innerHTML = `<u>Attack Stats:</u>
-                Crush: ${attackStats.crush} <br>
-                Slash: ${attackStats.slash} <br>
-                Stab: ${attackStats.stab} <br>
-                Archery: ${attackStats.archery} <br>
-                Magic: ${attackStats.magic} <br>`;
+            attack.innerHTML = `<u>Atributos de Ataque:</u>
+                Impacto: ${attackStats.crush} <br>
+                Corte: ${attackStats.slash} <br>
+                Perfuração: ${attackStats.stab} <br>
+                Arqueria: ${attackStats.archery} <br>
+                Magia: ${attackStats.magic} <br>`;
 
             // Apply the defense stats to the defense div.
-            defense.innerHTML = `<u>Defense Stats:</u>
-                Crush: ${defenseStats.crush} <br>
-                Slash: ${defenseStats.slash} <br>
-                Stab: ${defenseStats.stab} <br>
-                Archery: ${defenseStats.archery} <br>
-                Magic: ${defenseStats.magic} <br>`;
+            defense.innerHTML = `<u>Atributos de Defesa:</u>
+                Impacto: ${defenseStats.crush} <br>
+                Corte: ${defenseStats.slash} <br>
+                Perfuração: ${defenseStats.stab} <br>
+                Arqueria: ${defenseStats.archery} <br>
+                Magia: ${defenseStats.magic} <br>`;
 
             // Apply the bonuses to the bonuses div.
-            bonusesDiv.innerHTML = `<u>Bonuses:</u>
-                Accuracy: ${bonuses.accuracy} <br>
-                Strength: ${bonuses.strength} <br>
-                Archery: ${bonuses.archery} <br>
-                Magic: ${bonuses.magic} <br>`;
+            bonusesDiv.innerHTML = `<u>Bônus:</u>
+                Precisão: ${bonuses.accuracy} <br>
+                Força: ${bonuses.strength} <br>
+                Arqueria: ${bonuses.archery} <br>
+                Magia: ${bonuses.magic} <br>`;
 
             // If the item has enchantments, apply them to the enchantments div.
             if (Object.keys(enchantments).length > 0) {
                 // Apply the enchantments to the enchantments div.
-                enchantmentsDiv.innerHTML = `<u>Enchantments:</u>`;
+                enchantmentsDiv.innerHTML = `<u>Encantamentos:</u>`;
 
                 for (let key in enchantments) {
                     let enchantment = Modules.Enchantment[key];

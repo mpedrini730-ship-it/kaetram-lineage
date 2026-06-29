@@ -1,7 +1,8 @@
 export default {
-    CANNOT_ACCESS_LOOTBAG: 'You cannot access this lootbag right now.',
-    REQUIRES_ACHIEVEMENT: 'This item requires a secret achievement to equip.',
-    REQUIRES_QUEST: 'You must complete {{quest}} to equip this item.',
-    SKILL_LEVEL_REQUIREMENT_EQUIP: 'Your {{skill}} must be at least level {{level}} to equip this.',
-    TOTAL_LEVEL_REQUIREMENT: 'Your total level must be at least {{level}} to equip this item.'
+    CANNOT_ACCESS_LOOTBAG: 'Você não pode acessar este saque agora.',
+    REQUIRES_ACHIEVEMENT: 'Este item exige uma conquista secreta para ser equipado.',
+    REQUIRES_QUEST: 'Você precisa concluir {{quest}} para equipar este item.',
+    SKILL_LEVEL_REQUIREMENT_EQUIP:
+        'Sua habilidade {{skill}} precisa ser pelo menos nível {{level}} para equipar isto.',
+    TOTAL_LEVEL_REQUIREMENT: 'Seu nível total precisa ser pelo menos {{level}} para equipar este item.'
 } as const;

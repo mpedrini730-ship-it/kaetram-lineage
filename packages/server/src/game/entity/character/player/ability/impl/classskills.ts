@@ -31,7 +31,7 @@ class ClassSkill extends Ability {
         if (!ArcherProjectileSkills.has(key)) return true;
 
         if (!player.isArcher()) {
-            player.notify('Voce precisa equipar um arco.');
+            player.notify('Você precisa equipar um arco.');
             return false;
         }
 

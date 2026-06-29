@@ -15,7 +15,7 @@
             <div id="close-welcome" class="close-container"></div>
 
             <div id="welcome-info">
-                <h1>Welcome to Kaetram!</h1>
+                <h1>Bem-vindo ao Kaetram!</h1>
 
                 <div id="welcome-stats">
                     <strong>Last login:</strong>
@@ -67,11 +67,11 @@
         <div id="quest" class="slice-container">
             <div id="close-quest" class="close-container"></div>
 
-            <h3 class="quest-title">Quest Name</h3>
+            <h3 class="quest-title">Nome da Missão</h3>
             <div class="quest-description"></div>
             <ul class="quest-rewards"></ul>
 
-            <div id="quest-button" class="slice-button stroke">Start Quest</div>
+            <div id="quest-button" class="slice-button stroke">Iniciar Missão</div>
         </div>
 
         <div id="in-app-store" class="slice-container-fancy">
@@ -96,8 +96,8 @@
 
         <ul id="buttons">
             <li><div id="inventory-button"></div></li>
-            <li><div id="achievements-button" title="Skills / Habilidades"></div></li>
-            <li><div id="quests-button" title="Quests / Tasks"></div></li>
+            <li><div id="achievements-button" title="Habilidades"></div></li>
+            <li><div id="quests-button" title="Missões / Tarefas"></div></li>
             <li><div id="warp-button"></div></li>
             <li><div id="profile-button"></div></li>
             <li><div id="friends-button"></div></li>
@@ -110,7 +110,7 @@
             <div id="chat-frame"></div>
 
             <input
-                title="Enter your message!"
+                title="Digite sua mensagem!"
                 id="chat-input"
                 type="text"
                 maxlength="256"
@@ -333,28 +333,28 @@
                         </label>
 
                         <label id="show-names-checkbox" class="check">
-                            <span id="show-names-checkbox-text">Show Names</span>
+                            <span id="show-names-checkbox-text">Mostrar Nomes</span>
 
                             <input type="checkbox" aria-labelledby="show-names-checkbox-text" />
                             <span class="checkmark"></span>
                         </label>
 
                         <label id="show-levels-checkbox" class="check">
-                            <span id="show-levels-checkbox-text">Show Levels</span>
+                            <span id="show-levels-checkbox-text">Mostrar Níveis</span>
 
                             <input type="checkbox" aria-labelledby="show-levels-checkbox-text" />
                             <span class="checkmark"></span>
                         </label>
 
                         <label id="disable-region-caching-checkbox" class="check">
-                            <span id="disable-region-caching-text">Disable Caching</span>
+                            <span id="disable-region-caching-text">Desativar Cache</span>
 
                             <input type="checkbox" aria-labelledby="disable-region-caching-text" />
                             <span class="checkmark"></span>
                         </label>
 
                         <label id="webgl-checkbox" class="check">
-                            <span id="webgl-text">Enable WebGL</span>
+                            <span id="webgl-text">Ativar WebGL</span>
 
                             <input type="checkbox" aria-labelledby="webgl-text" />
                             <span class="checkmark"></span>
@@ -469,13 +469,13 @@
             <div id="close-trade" class="close-container"></div>
 
             <div id="trade-inventory">
-                <div class="title-decoration">Your Inventory</div>
+                <div class="title-decoration">Seu Inventário</div>
 
                 <div id="trade-inventory-slots" class="slice-inner-container">
                     <ul></ul>
 
                     <dialog id="trade-count" class="slice-dialog">
-                        <div class="dialog-title">Input Amount</div>
+                        <div class="dialog-title">Quantidade</div>
 
                         <input
                             title="Count"
@@ -513,7 +513,7 @@
                 </div>
 
                 <div id="trade-status"></div>
-                <div id="trade-accept" class="stroke slice-button">ACCEPT</div>
+                <div id="trade-accept" class="stroke slice-button">ACEITAR</div>
             </div>
         </div>
 
@@ -575,7 +575,7 @@
             </div>
 
             <dialog id="store-buy" class="slice-dialog">
-                <div class="dialog-title">Input Buy Amount</div>
+                <div class="dialog-title">Quantidade para Comprar</div>
 
                 <input
                     title="Count"
@@ -599,14 +599,14 @@
 
             <div id="leaderboards-search" class="slice-inner-container">
                 <input
-                    title="Enter a search term..."
+                    title="Digite um termo de busca..."
                     id="leaderboards-search-input"
                     class="slice-input"
                     type="text"
                     maxlength="32"
                     autocomplete="off"
                     data-lpignore="true"
-                    placeholder="Enter a term to search..."
+                    placeholder="Digite um termo para buscar..."
                 />
 
                 <ul></ul>
@@ -683,29 +683,29 @@
 
             <div id="equipments-player-stats">
                 <div id="attack-stats">
-                    <p class="title">Attack Stats</p>
-                    <p class="crush">Crush:</p>
-                    <p class="slash">Slash:</p>
-                    <p class="stab">Stab:</p>
-                    <p class="archery">Archery:</p>
-                    <p class="magic">Magic:</p>
+                    <p class="title">Atributos de Ataque</p>
+                    <p class="crush">Impacto:</p>
+                    <p class="slash">Corte:</p>
+                    <p class="stab">Perfuração:</p>
+                    <p class="archery">Arqueria:</p>
+                    <p class="magic">Magia:</p>
                 </div>
 
                 <div id="defense-stats">
-                    <p class="title">Defense Stats</p>
-                    <p class="crush">Crush:</p>
-                    <p class="slash">Slash:</p>
-                    <p class="stab">Stab:</p>
-                    <p class="archery">Archery:</p>
-                    <p class="magic">Magic:</p>
+                    <p class="title">Atributos de Defesa</p>
+                    <p class="crush">Impacto:</p>
+                    <p class="slash">Corte:</p>
+                    <p class="stab">Perfuração:</p>
+                    <p class="archery">Arqueria:</p>
+                    <p class="magic">Magia:</p>
                 </div>
 
                 <div id="bonuses">
-                    <p class="title">Bonuses</p>
-                    <p class="accuracy">Accuracy:</p>
-                    <p class="strength">Strength:</p>
-                    <p class="archery">Archery:</p>
-                    <p class="magic">Magic:</p>
+                    <p class="title">Bônus</p>
+                    <p class="accuracy">Precisão:</p>
+                    <p class="strength">Força:</p>
+                    <p class="archery">Arqueria:</p>
+                    <p class="magic">Magia:</p>
                 </div>
             </div>
         </div>
@@ -737,17 +737,17 @@
                 <div id="quests-list" class="slice-inner-container stroke"><ul></ul></div>
                 <div id="quests-logs" class="slice-inner-container">
                     <div id="quests-logs-container">
-                        <h1 id="quests-logs-title" class="stroke">Quest Title</h1>
+                        <h1 id="quests-logs-title" class="stroke">Título da Missão</h1>
                         <p id="quests-logs-shortdesc"></p>
 
-                        <h3 class="stroke">Description</h3>
+                        <h3 class="stroke">Descrição</h3>
                         <p id="quests-logs-description"></p>
 
-                        <h3 class="stroke">Reward</h3>
+                        <h3 class="stroke">Recompensa</h3>
                         <p id="quests-logs-rewards"></p>
 
-                        <h3 class="stroke">Requirements</h3>
-                        <p id="quests-logs-requirements">None</p>
+                        <h3 class="stroke">Requisitos</h3>
+                        <p id="quests-logs-requirements">Nenhum</p>
                     </div>
                 </div>
             </div>
@@ -761,7 +761,7 @@
                     <span class="class-skills-eyebrow stroke">Habilidades</span>
                     <h2 id="class-skills-class" class="stroke">Guerreiro</h2>
                 </div>
-                <span id="class-skills-status" class="stroke">Passivas e bonus</span>
+                <span id="class-skills-status" class="stroke">Passivas e bônus</span>
             </div>
 
             <div id="class-skills-content">
@@ -776,7 +776,7 @@
                 </section>
 
                 <section class="class-skills-section">
-                    <h3 class="stroke">Progressao</h3>
+                    <h3 class="stroke">Progressão</h3>
                     <ul id="class-skills-progression"></ul>
                 </section>
             </div>
@@ -811,7 +811,7 @@
             </div>
 
             <dialog id="action-drop" class="slice-dialog">
-                <div class="dialog-title">Input Drop Amount</div>
+                <div class="dialog-title">Quantidade para Dropar</div>
 
                 <input
                     title="Count"
@@ -854,7 +854,7 @@
                 <li id="craft-ten" class="amount-button amount-ten"></li>
             </ul>
 
-            <div id="craft-button" class="stroke">Craft</div>
+            <div id="craft-button" class="stroke">Criar</div>
         </div>
 
         <div id="guilds" class="slice-container">
@@ -866,12 +866,12 @@
             </div>
 
             <div id="guilds-list-container" class="stroke">
-                <div id="create-guild" class="element-button element-button stroke">Create</div>
+                <div id="create-guild" class="element-button element-button stroke">Criar</div>
 
-                <div class="title-decoration">Guilds</div>
+                <div class="title-decoration">Guildas</div>
 
                 <div id="guilds-list" class="slice-inner-container">
-                    <p id="guilds-info" class="stroke">There are no guilds available...</p>
+                    <p id="guilds-info" class="stroke">Não há guildas disponíveis...</p>
                     <ul></ul>
                 </div>
             </div>

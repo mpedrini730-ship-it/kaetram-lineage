@@ -19,84 +19,84 @@ const ClassNames: Record<CombatClass, string> = {
 
 const AbilityInfo: Record<string, { name: string; description: string }> = {
     intimidate: {
-        name: 'Intimidate',
-        description: 'Pressao ofensiva corpo a corpo.'
+        name: 'Intimidação',
+        description: 'Pressão ofensiva corpo a corpo.'
     },
     thickskin: {
-        name: 'Thick Skin',
-        description: 'Defesa temporaria para sobreviver melhor.'
+        name: 'Pele Grossa',
+        description: 'Defesa temporária para sobreviver melhor.'
     },
     secretcalling: {
-        name: 'Secret Calling',
-        description: 'Pressao magica ofensiva.'
+        name: 'Chamado Secreto',
+        description: 'Pressão mágica ofensiva.'
     },
     hotshot: {
-        name: 'Hot Shot',
-        description: 'Ataque fisico a distancia.'
+        name: 'Disparo Ardente',
+        description: 'Ataque físico à distância.'
     },
     run: {
-        name: 'Run',
-        description: 'Mobilidade temporaria.'
+        name: 'Corrida',
+        description: 'Mobilidade temporária.'
     },
     dualistsmark: {
-        name: "Duelist's Mark",
-        description: 'Aumento temporario de velocidade de ataque.'
+        name: 'Marca do Duelista',
+        description: 'Aumento temporário de velocidade de ataque.'
     },
     awareness: {
-        name: 'Awareness',
-        description: 'Treinamento de percepcao.'
+        name: 'Percepção',
+        description: 'Treinamento de percepção.'
     },
     precognition: {
-        name: 'Precognition',
+        name: 'Precognição',
         description: 'Instinto defensivo.'
     },
     slash: {
-        name: 'Slash',
-        description: 'Golpe rapido corpo a corpo.'
+        name: 'Corte',
+        description: 'Golpe rápido corpo a corpo.'
     },
     powerstrike: {
-        name: 'Power Strike',
-        description: 'Golpe pesado para dano fisico alto.'
+        name: 'Golpe Poderoso',
+        description: 'Golpe pesado para dano físico alto.'
     },
     ironbody: {
-        name: 'Iron Body',
-        description: 'Aumenta a resistencia por alguns segundos.'
+        name: 'Corpo de Ferro',
+        description: 'Aumenta a resistência por alguns segundos.'
     },
     taunt: {
-        name: 'Taunt',
+        name: 'Provocar',
         description: 'Provoca o alvo com efeito de terror.'
     },
     magicbolt: {
-        name: 'Magic Bolt',
-        description: 'Disparo magico rapido contra o alvo.'
+        name: 'Projétil Mágico',
+        description: 'Disparo mágico rápido contra o alvo.'
     },
     fireball: {
-        name: 'Fireball',
-        description: 'Bola de fogo com dano magico e area curta.'
+        name: 'Bola de Fogo',
+        description: 'Bola de fogo com dano mágico e área curta.'
     },
     heal: {
-        name: 'Heal',
+        name: 'Cura',
         description: 'Recupera vida do personagem.'
     },
     frost: {
-        name: 'Frost',
-        description: 'Magia gelida que reduz movimento do alvo.'
+        name: 'Geada',
+        description: 'Magia gélida que reduz movimento do alvo.'
     },
     arrowshot: {
-        name: 'Arrow Shot',
-        description: 'Disparo rapido com arco.'
+        name: 'Disparo de Flecha',
+        description: 'Disparo rápido com arco.'
     },
     powershot: {
-        name: 'Power Shot',
+        name: 'Disparo Poderoso',
         description: 'Disparo forte com arco.'
     },
     hunterstep: {
-        name: 'Hunter Step',
+        name: 'Passo do Caçador',
         description: 'Aumenta mobilidade por alguns segundos.'
     },
     slowarrow: {
-        name: 'Slow Arrow',
-        description: 'Flecha gelida que reduz movimento do alvo.'
+        name: 'Flecha Lenta',
+        description: 'Flecha gélida que reduz movimento do alvo.'
     }
 };
 
@@ -158,7 +158,7 @@ export default class ClassSkills extends Menu {
         for (let ability of abilities) {
             let info = AbilityInfo[ability.key] || {
                     name: ability.key,
-                    description: 'Skill ativa disponivel.'
+                    description: 'Habilidade ativa disponível.'
                 },
                 element = document.createElement('li'),
                 icon = document.createElement('div'),
@@ -175,7 +175,7 @@ export default class ClassSkills extends Menu {
 
             name.textContent = info.name;
             description.textContent = info.description;
-            meta.textContent = `Level ${ability.level} - ${
+            meta.textContent = `Nível ${ability.level} - ${
                 inHotbar ? 'Na hotbar' : 'Fora da hotbar'
             } - ${progression}`;
 
@@ -197,7 +197,7 @@ export default class ClassSkills extends Menu {
             this.passiveList.append(
                 this.createPassiveRow({
                     name: passive,
-                    description: 'Passiva preparada para evolucao futura.',
+                    description: 'Passiva preparada para evolução futura.',
                     status: 'prepared'
                 })
             );
@@ -222,7 +222,7 @@ export default class ClassSkills extends Menu {
             next = steps.find((step) => this.player.level < step.level);
 
         if (unlocked) return `${unlocked.name}: ${unlocked.description} Desbloqueado`;
-        if (next) return `${next.name}: ${next.description} Bloqueado ate o level ${next.level}`;
+        if (next) return `${next.name}: ${next.description} Bloqueado até o nível ${next.level}`;
 
         return 'Habilidade inicial';
     }
@@ -271,7 +271,7 @@ export default class ClassSkills extends Menu {
         header.classList.add('class-progression-header');
         badge.classList.add('class-progression-badge');
 
-        title.textContent = `Level ${level}`;
+        title.textContent = `Nível ${level}`;
         badge.textContent = unlocked ? 'Desbloqueado' : 'Bloqueado';
         span.textContent = description;
 

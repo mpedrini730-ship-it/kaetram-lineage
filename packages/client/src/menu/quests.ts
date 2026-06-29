@@ -119,7 +119,7 @@ export default class Quests extends Menu {
             Object.keys(quest.skillRequirements).length === 0 &&
             quest.questRequirements.length === 0
         ) {
-            this.requirements.innerHTML = 'None';
+            this.requirements.innerHTML = 'Nenhum';
             return;
         }
 
@@ -127,11 +127,11 @@ export default class Quests extends Menu {
 
         // Iterate through the quest requirements and map the key to the quest name.
         for (let info of quest.questRequirements)
-            requirements += `Completion of ${this.player.quests[info]?.name}.<br>`;
+            requirements += `Conclusão de ${this.player.quests[info]?.name}.<br>`;
 
         // Iterate through the skill requirements and add them to the requirements string.
         for (let skill in quest.skillRequirements)
-            requirements += `Your ${this.formatSkillName(skill)} level must be at least ${
+            requirements += `Sua habilidade ${this.formatSkillName(skill)} precisa ser pelo menos nível ${
                 quest.skillRequirements[skill]
             }.<br>`;
 

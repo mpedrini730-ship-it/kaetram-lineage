@@ -1112,7 +1112,7 @@ export default class Renderer {
             drawLevels = this.drawLevels && !entity.isNPC() && !entity.isItem(),
             nameY = this.drawLevels ? y - 10 : y - 4,
             levelY = this.drawLevels ? y : y - 7,
-            levelText = `Level ${entity.level}`;
+            levelText = `Nível ${entity.level}`;
 
         // NPCs will have their name displayed closer to their sprite.
         if (entity.isNPC()) nameY = y - 2;
@@ -1165,7 +1165,7 @@ export default class Renderer {
 
         if (this.drawLevels && entity.level)
             this.drawText(
-                `Level ${entity.level}`,
+                `Nível ${entity.level}`,
                 this.camera.borderOffsetWidth / 2 + 8 * this.camera.zoomFactor,
                 this.camera.borderOffsetHeight / 2 - 10 * this.camera.zoomFactor,
                 true,

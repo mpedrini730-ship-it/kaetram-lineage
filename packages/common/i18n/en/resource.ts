@@ -1,19 +1,19 @@
 export default {
-    MUST_EQUIP_AXE: 'You must equip an axe in order to cut trees.',
-    MUST_EQUIP_PICKAXE: 'You must be wielding a pickaxe in order to mine rocks.',
-    MUST_EQUIP_FISHING: 'You must be wielding a fishing utensil in order to fish.',
-    MUST_EQUIP_FORAGING: 'You require a special tool to forage this',
+    MUST_EQUIP_AXE: 'Você precisa equipar um machado para cortar árvores.',
+    MUST_EQUIP_PICKAXE: 'Você precisa equipar uma picareta para minerar rochas.',
+    MUST_EQUIP_FISHING: 'Você precisa equipar uma ferramenta de pesca para pescar.',
+    MUST_EQUIP_FORAGING: 'Você precisa de uma ferramenta especial para coletar isto.',
 
-    INVALID_LEVEL_LUMBERJACKING: 'You must be level {{level}} in order to cut this tree.',
-    INVALID_LEVEL_MINING: 'You must be level {{level}} in order to mine this rock.',
-    INVALID_LEVEL_FISHING: 'You must be level {{level}} in order to fish here.',
-    INVALID_LEVEL_FORAGING: 'You must be level {{level}} to harvest this resource.',
+    INVALID_LEVEL_LUMBERJACKING: 'Você precisa ser nível {{level}} para cortar esta árvore.',
+    INVALID_LEVEL_MINING: 'Você precisa ser nível {{level}} para minerar esta rocha.',
+    INVALID_LEVEL_FISHING: 'Você precisa ser nível {{level}} para pescar aqui.',
+    INVALID_LEVEL_FORAGING: 'Você precisa ser nível {{level}} para coletar este recurso.',
 
-    UNABLE_TO_INTERACT_LUMBERJACKING: 'You are unable to cut this tree at the moment.',
-    UNABLE_TO_INTERACT_MINING: 'You do not have the necessary knowledge to mine this rock.',
-    UNABLE_TO_INTERACT_FISHING: 'You are unable to fish here at the moment.',
-    UNABLE_TO_INTERACT_FORAGING: 'You are unable to harvest this resource at the moment.',
+    UNABLE_TO_INTERACT_LUMBERJACKING: 'Você não consegue cortar esta árvore no momento.',
+    UNABLE_TO_INTERACT_MINING: 'Você não tem conhecimento necessário para minerar esta rocha.',
+    UNABLE_TO_INTERACT_FISHING: 'Você não consegue pescar aqui no momento.',
+    UNABLE_TO_INTERACT_FORAGING: 'Você não consegue coletar este recurso no momento.',
 
-    NO_REASON_TREE: 'There is no reason for you to cut this tree.',
-    NO_REASON_FISHING: 'There is no reason for you to fish here.'
+    NO_REASON_TREE: 'Não há motivo para cortar esta árvore.',
+    NO_REASON_FISHING: 'Não há motivo para pescar aqui.'
 } as const;

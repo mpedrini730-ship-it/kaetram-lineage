@@ -169,7 +169,7 @@ export let locales: { [K in Locale]: string } = {
     de: 'de-DE',
     es: 'es-ES',
     fr: 'fr-FR',
-    pt: 'pt-PT',
+    pt: 'pt-BR',
     ro: 'ro-RO',
     ru: 'ru-RU',
     tl: 'tl-PH'

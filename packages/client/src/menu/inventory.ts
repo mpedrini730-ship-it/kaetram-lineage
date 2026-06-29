@@ -364,8 +364,8 @@ export default class Inventory extends Menu {
     private formatDescription(name: string, count: number, description: string): string {
         return count < 1000
             ? description
-            : `${description} You have a stack of ${count.toLocaleString(
-                  'en-US'
+            : `${description} Você possui uma pilha de ${count.toLocaleString(
+                  'pt-BR'
               )} ${name.toLowerCase()}. `;
     }
 

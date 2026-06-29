@@ -1,11 +1,11 @@
 export default {
-    WARPED_TO: 'You have warped to {{name}}.',
+    WARPED_TO: 'Você teleportou para {{name}}.',
 
-    CANNOT_WARP_ACHIEVEMENT: 'This warp requires an achievement to be finished before use.',
-    CANNOT_WARP_QUEST: 'You must complete {{questName}} to warp to {{name}}.',
-    CANNOT_WARP_LEVEL: 'You must be at least level {{level}} to warp here.',
-    CANNOT_WARP_JAIL: 'You cannot teleport, you are jailed for another {{time}}.',
-    CANNOT_WARP_TUTORIAL: 'You must finish the tutorial before warping.',
-    CANNOT_WARP_COMBAT: 'You must wait 10 seconds after finishing combat to warp.',
-    CANNOT_WARP_COOLDOWN: 'You must wait another {{time}} to warp.'
+    CANNOT_WARP_ACHIEVEMENT: 'Este teleporte exige uma conquista concluída.',
+    CANNOT_WARP_QUEST: 'Você precisa concluir {{questName}} para teleportar para {{name}}.',
+    CANNOT_WARP_LEVEL: 'Você precisa ser pelo menos nível {{level}} para teleportar aqui.',
+    CANNOT_WARP_JAIL: 'Você não pode teleportar enquanto está preso por mais {{time}}.',
+    CANNOT_WARP_TUTORIAL: 'Você precisa concluir o tutorial antes de teleportar.',
+    CANNOT_WARP_COMBAT: 'Aguarde 10 segundos após sair de combate para teleportar.',
+    CANNOT_WARP_COOLDOWN: 'Aguarde mais {{time}} para teleportar.'
 } as const;

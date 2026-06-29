@@ -122,7 +122,7 @@ export default class State extends Menu {
         this.petPickupButton.hidden = !this.player.hasPet;
 
         // Synchronize the player's general information
-        this.level.textContent = `Level ${this.player.level}`;
+        this.level.textContent = `Nível ${this.player.level}`;
         this.experience.textContent = `${this.player.getTotalExperience()}`;
         this.combatClass.textContent = this.getCombatClassName(this.player.combatClass);
 
@@ -221,51 +221,51 @@ export default class State extends Menu {
     private getTooltip(style: Modules.AttackStyle): string {
         switch (style) {
             case Modules.AttackStyle.Stab: {
-                return 'Stab (Accuracy EXP)';
+                return 'Perfuração (EXP de Precisão)';
             }
 
             case Modules.AttackStyle.Slash: {
-                return 'Slash (Strength EXP)';
+                return 'Corte (EXP de Força)';
             }
 
             case Modules.AttackStyle.Defensive: {
-                return 'Defensive (Defense EXP)';
+                return 'Defensivo (EXP de Defesa)';
             }
 
             case Modules.AttackStyle.Crush: {
-                return 'Crush (Accuracy + Strength EXP)';
+                return 'Impacto (EXP de Precisão + Força)';
             }
 
             case Modules.AttackStyle.Shared: {
-                return 'Shared (Accuracy + Strength + Defense EXP)';
+                return 'Compartilhado (EXP de Precisão + Força + Defesa)';
             }
 
             case Modules.AttackStyle.Hack: {
-                return 'Hack (Strength + Defense EXP)';
+                return 'Golpe Pesado (EXP de Força + Defesa)';
             }
 
             case Modules.AttackStyle.Chop: {
-                return 'Chop (Accuracy + Defense EXP)';
+                return 'Talho (EXP de Precisão + Defesa)';
             }
 
             case Modules.AttackStyle.Accurate: {
-                return 'Accurate (Increased Accuracy)';
+                return 'Preciso (Precisão aumentada)';
             }
 
             case Modules.AttackStyle.Fast: {
-                return 'Fast (Increased Speed)';
+                return 'Rápido (Velocidade aumentada)';
             }
 
             case Modules.AttackStyle.Focused: {
-                return 'Focused (Increased Damage)';
+                return 'Focado (Dano aumentado)';
             }
 
             case Modules.AttackStyle.LongRange: {
-                return 'Long Range';
+                return 'Longo Alcance';
             }
         }
 
-        return 'Create a bug report if you see this :)';
+        return 'Reporte este erro se estiver vendo esta mensagem.';
     }
 
     private getCombatClassName(combatClass: CombatClass = 'warrior'): string {

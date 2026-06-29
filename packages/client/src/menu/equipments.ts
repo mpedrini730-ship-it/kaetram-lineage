@@ -265,7 +265,20 @@ export default class Equipments extends Menu {
         }
 
         let stats = ['Crush', 'Slash', 'Stab', 'Archery', 'Magic'],
-            statBonuses = ['Accuracy', 'Strength', 'Archery', 'Magic'];
+            statLabels: Record<string, string> = {
+                crush: 'Impacto',
+                slash: 'Corte',
+                stab: 'Perfuração',
+                archery: 'Arqueria',
+                magic: 'Magia'
+            },
+            statBonuses = ['Accuracy', 'Strength', 'Archery', 'Magic'],
+            bonusLabels: Record<string, string> = {
+                accuracy: 'Precisão',
+                strength: 'Força',
+                archery: 'Arqueria',
+                magic: 'Magia'
+            };
 
         for (let stat of stats) {
             let lStat = stat.toLowerCase(),
@@ -274,8 +287,8 @@ export default class Equipments extends Menu {
                 attackStat = attackStats[lStat as keyof Stats],
                 defenseStat = defenseStats[lStat as keyof Stats];
 
-            attackElement.textContent = `${stat}: ${attackStat > 0 ? '+' : ''}${attackStat}`;
-            defenseElement.textContent = `${stat}: ${defenseStat > 0 ? '+' : ''}${defenseStat}`;
+            attackElement.textContent = `${statLabels[lStat]}: ${attackStat > 0 ? '+' : ''}${attackStat}`;
+            defenseElement.textContent = `${statLabels[lStat]}: ${defenseStat > 0 ? '+' : ''}${defenseStat}`;
         }
 
         for (let bonus of statBonuses) {
@@ -283,7 +296,7 @@ export default class Equipments extends Menu {
                 bonusElement = this.bonuses.querySelector(`.${lBonus.toLowerCase()}`)!,
                 bonusStat = bonuses[lBonus as keyof Bonuses];
 
-            bonusElement.textContent = `${bonus}: ${bonusStat > 0 ? '+' : ''}${bonusStat}`;
+            bonusElement.textContent = `${bonusLabels[lBonus]}: ${bonusStat > 0 ? '+' : ''}${bonusStat}`;
         }
     }
 

@@ -205,114 +205,114 @@ export default class Messages {
 
         switch (reason) {
             case 'worldfull': {
-                this.app.sendError('The servers are currently full!');
+                this.app.sendError('Os servidores estão cheios no momento!');
                 break;
             }
 
             case 'error': {
-                this.app.sendError('The server has responded with an error!');
+                this.app.sendError('O servidor respondeu com um erro!');
                 break;
             }
 
             case 'banned': {
-                this.app.sendError('Your account has been disabled!');
+                this.app.sendError('Sua conta foi desativada!');
                 break;
             }
 
             case 'disabledregister': {
-                this.app.sendError('Registration is currently disabled.');
+                this.app.sendError('O registro está desativado no momento.');
                 break;
             }
 
             case 'development': {
-                this.app.sendError('The game is currently in development mode.');
+                this.app.sendError('O jogo está em modo de desenvolvimento.');
                 break;
             }
 
             case 'disallowed': {
-                this.app.sendError('The server is currently not accepting connections!');
+                this.app.sendError('O servidor não está aceitando conexões no momento!');
                 break;
             }
 
             case 'maintenance': {
-                this.app.sendError('Kaetram is currently under maintenance.');
+                this.app.sendError('O jogo está em manutenção no momento.');
                 break;
             }
 
             case 'userexists': {
-                this.app.sendError('The username you have entered already exists.');
+                this.app.sendError('O nome de usuário informado já existe.');
                 break;
             }
 
             case 'emailexists': {
-                this.app.sendError('The email you have entered is not available.');
+                this.app.sendError('O e-mail informado não está disponível.');
                 break;
             }
 
             case 'invalidinput': {
                 this.app.sendError(
-                    'The input you have entered is invalid. Please do not use special characters.'
+                    'O texto informado é inválido. Não use caracteres especiais.'
                 );
                 break;
             }
 
             case 'swappedworlds': {
-                this.app.sendError('You have recently swapped worlds, please wait 15 seconds.');
+                this.app.sendError('Você trocou de mundo recentemente. Aguarde 15 segundos.');
                 break;
             }
 
             case 'loggedin': {
-                this.app.sendError('The player is already logged in!');
+                this.app.sendError('Este jogador já está online!');
                 break;
             }
 
             case 'invalidlogin': {
-                this.app.sendError('You have entered the wrong username or password.');
+                this.app.sendError('Nome de usuário ou senha incorretos.');
                 break;
             }
 
             case 'toofast': {
-                this.app.sendError('You are trying to log in too fast from the same connection.');
+                this.app.sendError('Você está tentando entrar rápido demais pela mesma conexão.');
                 break;
             }
 
             case 'timeout': {
-                this.app.sendError('You have been disconnected for being inactive for too long.');
+                this.app.sendError('Você foi desconectado por ficar inativo por muito tempo.');
                 break;
             }
 
             case 'updated': {
-                this.app.sendError('The game has been updated. Please clear your browser cache.');
+                this.app.sendError('O jogo foi atualizado. Limpe o cache do navegador.');
                 break;
             }
 
             case 'cheating': {
-                this.app.sendError(`An error in client-server syncing has occurred.`);
+                this.app.sendError('Ocorreu um erro de sincronização entre cliente e servidor.');
                 break;
             }
 
             case 'lost': {
-                this.app.sendError('The connection to the server has been lost.');
+                this.app.sendError('A conexão com o servidor foi perdida.');
                 break;
             }
 
             case 'toomany': {
-                this.app.sendError('Too many devices from your IP address are connected.');
+                this.app.sendError('Há dispositivos demais conectados pelo seu endereço IP.');
                 break;
             }
 
             case 'ratelimit': {
-                this.app.sendError('You are sending packets too fast.');
+                this.app.sendError('Você está enviando ações rápido demais.');
                 break;
             }
 
             case 'invalidpassword': {
-                this.app.sendError('The password you have entered is invalid.');
+                this.app.sendError('A senha informada é inválida.');
                 break;
             }
 
             default: {
-                this.app.sendError('An unknown error has occurred, please submit a bug report.');
+                this.app.sendError('Ocorreu um erro desconhecido. Por favor, reporte o problema.');
                 break;
             }
         }

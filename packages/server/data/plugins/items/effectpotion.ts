@@ -15,12 +15,39 @@ export default class EffectPotion implements Plugin {
 
     public onUse(player: Player): boolean {
         player.status.addWithTimeout(this.getEffect(), this.duration, () => {
-            player.notify(`The effect of the ${this.effect} potion has worn off.`);
+            player.notify(`O efeito da poção de ${this.getEffectName()} acabou.`);
         });
 
-        player.notify(`You drink the ${this.effect} potion.`);
+        player.notify(`Você bebe a poção de ${this.getEffectName()}.`);
 
         return true;
+    }
+
+    private getEffectName(): string {
+        switch (this.effect) {
+            case 'accuracy':
+            case 'accuracysuper':
+                return 'precisão';
+
+            case 'strength':
+            case 'strengthsuper':
+                return 'força';
+
+            case 'defense':
+            case 'defensesuper':
+                return 'defesa';
+
+            case 'magic':
+            case 'magicsuper':
+                return 'magia';
+
+            case 'archery':
+            case 'archerysuper':
+                return 'arqueria';
+
+            default:
+                return this.effect;
+        }
     }
 
     /**
