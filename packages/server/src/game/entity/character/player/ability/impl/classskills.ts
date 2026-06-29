@@ -6,6 +6,9 @@ import { getClassAbilityProgressionBonus } from '@kaetram/common/types/class-pro
 import type Player from '../../player';
 
 type AbilityHitOptions = Parameters<Player['combat']['useAbilityHit']>[0];
+type ArcherProjectileSkill = 'arrowshot' | 'powershot' | 'slowarrow';
+
+const ArcherProjectileSkills = new Set<string>(['arrowshot', 'powershot', 'slowarrow']);
 
 class ClassSkill extends Ability {
     public constructor(
@@ -20,6 +23,21 @@ class ClassSkill extends Ability {
         if (player.hasTarget()) return true;
 
         player.notify('misc:NEED_COMBAT');
+
+        return false;
+    }
+
+    protected hasBowAndArrows(player: Player, key: ArcherProjectileSkill): boolean {
+        if (!ArcherProjectileSkills.has(key)) return true;
+
+        if (!player.isArcher()) {
+            player.notify('Voce precisa equipar um arco.');
+            return false;
+        }
+
+        if (player.hasArrows()) return true;
+
+        player.notify('misc:NO_ARROWS');
 
         return false;
     }
@@ -183,6 +201,8 @@ export class ArrowShot extends ClassSkill {
     }
 
     public override activate(player: Player): boolean {
+        if (!this.hasBowAndArrows(player, 'arrowshot')) return false;
+
         return this.hit(player, {
             multiplier: (1.1 + this.abilityLevel * 0.06) * this.damageMultiplier(player),
             range: 7,
@@ -198,6 +218,8 @@ export class PowerShot extends ClassSkill {
     }
 
     public override activate(player: Player): boolean {
+        if (!this.hasBowAndArrows(player, 'powershot')) return false;
+
         return this.hit(player, {
             multiplier: (1.5 + this.abilityLevel * 0.1) * this.damageMultiplier(player),
             range: 7,
@@ -229,6 +251,8 @@ export class SlowArrow extends ClassSkill {
     }
 
     public override activate(player: Player): boolean {
+        if (!this.hasBowAndArrows(player, 'slowarrow')) return false;
+
         return this.hit(player, {
             multiplier: (0.85 + this.abilityLevel * 0.05) * this.damageMultiplier(player),
             range: 7,
