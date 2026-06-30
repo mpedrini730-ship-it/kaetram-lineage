@@ -191,77 +191,51 @@
 }
 
 .quickslot-icon-slash {
-    background-image:
-        linear-gradient(135deg, transparent 35%, rgb(255 242 185 / 90%) 36% 45%, transparent 46%),
-        radial-gradient(circle at 68% 28%, #fff0b6, transparent 20%),
-        linear-gradient(145deg, #783018, #d19045 52%, #3b1c13);
+    background-image: url('/img/interface/class-skills/warrior_slash.png');
 }
 
 .quickslot-icon-powerstrike {
-    background-image:
-        radial-gradient(circle at 50% 42%, rgb(255 233 143 / 92%), transparent 22%),
-        linear-gradient(135deg, #3b1b12, #c54f2d 48%, #f1ba5c);
+    background-image: url('/img/interface/class-skills/warrior_powerstrike.png');
 }
 
 .quickslot-icon-ironbody {
-    background-image:
-        radial-gradient(circle at 50% 35%, rgb(255 241 194 / 72%), transparent 24%),
-        linear-gradient(160deg, #20242b, #7f8791 48%, #30271b);
+    background-image: url('/img/interface/class-skills/warrior_ironbody.png');
 }
 
 .quickslot-icon-taunt {
-    background-image:
-        radial-gradient(circle at 52% 38%, rgb(245 86 70 / 88%), transparent 24%),
-        linear-gradient(145deg, #2b1013, #8b2027 50%, #d59a56);
+    background-image: url('/img/interface/class-skills/warrior_taunt.png');
 }
 
 .quickslot-icon-magicbolt {
-    background-image:
-        radial-gradient(circle at 58% 34%, rgb(224 244 255 / 96%), transparent 18%),
-        linear-gradient(145deg, #19244d, #3e7fc2 52%, #9bd8ff);
+    background-image: url('/img/interface/class-skills/mage_magicbolt.png');
 }
 
 .quickslot-icon-fireball {
-    background-image:
-        radial-gradient(circle at 58% 38%, #ffe29b, transparent 24%),
-        linear-gradient(145deg, #41130e, #e25626 50%, #ffc45d);
+    background-image: url('/img/interface/class-skills/mage_fireball.png');
 }
 
 .quickslot-icon-heal {
-    background-image:
-        linear-gradient(90deg, transparent 38%, rgb(247 255 229 / 95%) 39% 61%, transparent 62%),
-        linear-gradient(0deg, transparent 38%, rgb(247 255 229 / 95%) 39% 61%, transparent 62%),
-        linear-gradient(145deg, #143c2d, #4aa86e 54%, #bdf0a8);
+    background-image: url('/img/interface/class-skills/mage_heal.png');
 }
 
 .quickslot-icon-frost {
-    background-image:
-        radial-gradient(circle at 52% 38%, #eefbff, transparent 18%),
-        linear-gradient(145deg, #10283b, #4aa1c5 50%, #c5f6ff);
+    background-image: url('/img/interface/class-skills/mage_frost.png');
 }
 
 .quickslot-icon-arrowshot {
-    background-image:
-        linear-gradient(135deg, transparent 38%, rgb(255 232 164 / 90%) 39% 47%, transparent 48%),
-        linear-gradient(145deg, #17331d, #698b3a 54%, #d5b45d);
+    background-image: url('/img/interface/class-skills/archer_arrowshot.png');
 }
 
 .quickslot-icon-powershot {
-    background-image:
-        radial-gradient(circle at 62% 36%, rgb(255 236 154 / 92%), transparent 20%),
-        linear-gradient(145deg, #2b1d12, #a46228 50%, #efc36a);
+    background-image: url('/img/interface/class-skills/archer_powershot.png');
 }
 
 .quickslot-icon-hunterstep {
-    background-image:
-        radial-gradient(circle at 35% 68%, rgb(214 255 196 / 80%), transparent 18%),
-        linear-gradient(145deg, #123226, #4b8a50 52%, #d3cb75);
+    background-image: url('/img/interface/class-skills/archer_hunterstep.png');
 }
 
 .quickslot-icon-slowarrow {
-    background-image:
-        linear-gradient(135deg, transparent 38%, rgb(221 250 255 / 92%) 39% 47%, transparent 48%),
-        linear-gradient(145deg, #12283a, #3e86a6 50%, #bdf6ff);
+    background-image: url('/img/interface/class-skills/archer_slowarrow.png');
 }
 
 .quickslot-icon-intimidate,
@@ -389,6 +363,21 @@
         radial-gradient(circle at 34% 70%, rgb(218 255 191 / 78%), transparent 18%),
         linear-gradient(135deg, transparent 18%, rgb(117 214 123 / 72%) 19% 28%, transparent 29%),
         linear-gradient(35deg, transparent 55%, rgb(255 238 145 / 66%) 56% 64%, transparent 65%);
+}
+
+.quickslot-icon-slash::before,
+.quickslot-icon-powerstrike::before,
+.quickslot-icon-ironbody::before,
+.quickslot-icon-taunt::before,
+.quickslot-icon-magicbolt::before,
+.quickslot-icon-fireball::before,
+.quickslot-icon-heal::before,
+.quickslot-icon-frost::before,
+.quickslot-icon-arrowshot::before,
+.quickslot-icon-powershot::before,
+.quickslot-icon-hunterstep::before,
+.quickslot-icon-slowarrow::before {
+    background: none;
 }
 
 @media (--sm) {
