@@ -347,17 +347,10 @@ export default class Item extends Entity {
     private isBasicWarriorSword(): boolean {
         return [
             'coppersword',
-            'tinsword',
-            'bronzesword',
             'ironsword',
-            'goldsword',
-            'nisocsword',
-            'cinnabarsword',
             'pytharsword',
-            'ibosword',
-            'icesword',
-            'nightsword',
-            'sentinelsword'
+            'sentinelsword',
+            'bladeofdarkness'
         ].includes(this.key);
     }
 
