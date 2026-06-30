@@ -18,8 +18,8 @@
                                              "magic":  0
                                          },
                         "bonuses":  {
-                                        "accuracy":  1,
-                                        "strength":  1,
+                                        "accuracy":  3,
+                                        "strength":  3,
                                         "archery":  0,
                                         "magic":  0
                                     }
@@ -81,11 +81,11 @@
                       "name":  "Espada de Ferro",
                       "weaponType":  "sword",
                       "skill":  "accuracy",
-                      "level":  10,
+                      "level":  20,
                       "attackStats":  {
-                                          "crush":  4,
-                                          "slash":  6,
-                                          "stab":  4,
+                                          "crush":  8,
+                                          "slash":  12,
+                                          "stab":  8,
                                           "archery":  0,
                                           "magic":  0
                                       },
@@ -97,8 +97,8 @@
                                            "magic":  0
                                        },
                       "bonuses":  {
-                                      "accuracy":  2,
-                                      "strength":  2,
+                                      "accuracy":  8,
+                                      "strength":  8,
                                       "archery":  0,
                                       "magic":  0
                                   }
@@ -189,11 +189,11 @@
                         "name":  "Espada de Pythar",
                         "weaponType":  "sword",
                         "skill":  "accuracy",
-                        "level":  25,
+                        "level":  40,
                         "attackStats":  {
-                                            "crush":  12,
-                                            "slash":  12,
-                                            "stab":  12,
+                                            "crush":  18,
+                                            "slash":  22,
+                                            "stab":  18,
                                             "archery":  0,
                                             "magic":  0
                                         },
@@ -205,8 +205,8 @@
                                              "magic":  0
                                          },
                         "bonuses":  {
-                                        "accuracy":  6,
-                                        "strength":  5,
+                                        "accuracy":  12,
+                                        "strength":  15,
                                         "archery":  0,
                                         "magic":  0
                                     }
@@ -297,11 +297,11 @@
                           "name":  "Espada de Sentinela",
                           "weaponType":  "sword",
                           "skill":  "accuracy",
-                          "level":  36,
+                          "level":  60,
                           "attackStats":  {
-                                              "crush":  17,
-                                              "slash":  13,
-                                              "stab":  11,
+                                              "crush":  28,
+                                              "slash":  32,
+                                              "stab":  24,
                                               "archery":  0,
                                               "magic":  0
                                           },
@@ -313,8 +313,8 @@
                                                "magic":  0
                                            },
                           "bonuses":  {
-                                          "accuracy":  5,
-                                          "strength":  9,
+                                          "accuracy":  18,
+                                          "strength":  25,
                                           "archery":  0,
                                           "magic":  0
                                       }
@@ -1094,11 +1094,11 @@
                             "weaponType":  "sword",
                             "price":  5000,
                             "skill":  "accuracy",
-                            "level":  55,
+                            "level":  80,
                             "attackStats":  {
-                                                "crush":  4,
-                                                "slash":  38,
-                                                "stab":  24,
+                                                "crush":  36,
+                                                "slash":  44,
+                                                "stab":  32,
                                                 "archery":  0,
                                                 "magic":  0
                                             },
@@ -1110,8 +1110,8 @@
                                                  "magic":  -12
                                              },
                             "bonuses":  {
-                                            "accuracy":  22,
-                                            "strength":  6,
+                                            "accuracy":  28,
+                                            "strength":  42,
                                             "archery":  0,
                                             "magic":  -8
                                         }
@@ -6834,7 +6834,29 @@
                             "name":  "Arco de Flesh Flinger",
                             "weaponType":  "bow",
                             "twoHanded":  true,
-                            "price":  100
+                            "skill":  "archery",
+                            "level":  80,
+                            "price":  40000,
+                            "attackStats":  {
+                                                "crush":  4,
+                                                "slash":  8,
+                                                "stab":  6,
+                                                "archery":  42,
+                                                "magic":  0
+                                            },
+                            "defenseStats":  {
+                                                 "crush":  0,
+                                                 "slash":  0,
+                                                 "stab":  0,
+                                                 "archery":  10,
+                                                 "magic":  0
+                                             },
+                            "bonuses":  {
+                                            "accuracy":  0,
+                                            "strength":  0,
+                                            "archery":  24,
+                                            "magic":  -6
+                                        }
                         },
     "bowiceicemaybe":  {
                            "type":  "weaponarcher",
@@ -6876,7 +6898,29 @@
                     "name":  "Arco de Lua",
                     "weaponType":  "bow",
                     "twoHanded":  true,
-                    "price":  100
+                    "skill":  "archery",
+                    "level":  40,
+                    "price":  12500,
+                    "attackStats":  {
+                                        "crush":  2,
+                                        "slash":  4,
+                                        "stab":  3,
+                                        "archery":  22,
+                                        "magic":  0
+                                    },
+                    "defenseStats":  {
+                                         "crush":  0,
+                                         "slash":  0,
+                                         "stab":  0,
+                                         "archery":  6,
+                                         "magic":  0
+                                     },
+                    "bonuses":  {
+                                    "accuracy":  0,
+                                    "strength":  0,
+                                    "archery":  8,
+                                    "magic":  -3
+                                }
                 },
     "bowocean":  {
                      "type":  "weaponarcher",
@@ -6890,7 +6934,29 @@
                     "name":  "Arco de Pinheiro",
                     "weaponType":  "bow",
                     "twoHanded":  true,
-                    "price":  100
+                    "skill":  "archery",
+                    "level":  20,
+                    "price":  7500,
+                    "attackStats":  {
+                                        "crush":  1,
+                                        "slash":  3,
+                                        "stab":  2,
+                                        "archery":  12,
+                                        "magic":  0
+                                    },
+                    "defenseStats":  {
+                                         "crush":  0,
+                                         "slash":  0,
+                                         "stab":  0,
+                                         "archery":  4,
+                                         "magic":  0
+                                     },
+                    "bonuses":  {
+                                    "accuracy":  0,
+                                    "strength":  0,
+                                    "archery":  4,
+                                    "magic":  -2
+                                }
                 },
     "bowsky":  {
                    "type":  "weaponarcher",
@@ -6904,7 +6970,29 @@
                    "name":  "Arco de Sun",
                    "weaponType":  "bow",
                    "twoHanded":  true,
-                   "price":  100
+                   "skill":  "archery",
+                   "level":  60,
+                   "price":  22500,
+                   "attackStats":  {
+                                       "crush":  3,
+                                       "slash":  6,
+                                       "stab":  5,
+                                       "archery":  32,
+                                       "magic":  0
+                                   },
+                   "defenseStats":  {
+                                        "crush":  0,
+                                        "slash":  0,
+                                        "stab":  0,
+                                        "archery":  8,
+                                        "magic":  0
+                                    },
+                   "bonuses":  {
+                                   "accuracy":  0,
+                                   "strength":  0,
+                                   "archery":  14,
+                                   "magic":  -4
+                               }
                },
     "bowswineslayer":  {
                            "type":  "weaponarcher",
@@ -6958,13 +7046,13 @@
                                           "slash":  4,
                                           "stab":  4,
                                           "archery":  0,
-                                          "magic":  21
+                                          "magic":  12
                                       },
                       "bonuses":  {
                                       "accuracy":  0,
                                       "strength":  0,
                                       "archery":  0,
-                                      "magic":  12
+                                      "magic":  8
                                   },
                       "attackRange":  9,
                       "projectileName":  "purplebolt"
@@ -6976,19 +7064,19 @@
                            "skill":  "magic",
                            "price":  7500,
                            "manaCost":  4,
-                           "level":  10,
+                           "level":  20,
                            "attackStats":  {
                                                "crush":  2,
                                                "slash":  4,
                                                "stab":  4,
                                                "archery":  0,
-                                               "magic":  28
+                                               "magic":  22
                                            },
                            "bonuses":  {
                                            "accuracy":  5,
                                            "strength":  0,
                                            "archery":  0,
-                                           "magic":  19
+                                           "magic":  14
                                        },
                            "attackRange":  9,
                            "projectileName":  "yellowlightning"
@@ -7000,19 +7088,19 @@
                         "skill":  "magic",
                         "price":  12500,
                         "manaCost":  6,
-                        "level":  17,
+                        "level":  40,
                         "attackStats":  {
                                             "crush":  2,
                                             "slash":  4,
                                             "stab":  4,
                                             "archery":  0,
-                                            "magic":  36
+                                            "magic":  34
                                         },
                         "bonuses":  {
                                         "accuracy":  9,
                                         "strength":  0,
                                         "archery":  0,
-                                        "magic":  26
+                                        "magic":  24
                                     },
                         "attackRange":  9,
                         "projectileName":  "greenbolt"
@@ -7024,19 +7112,19 @@
                       "skill":  "magic",
                       "price":  22500,
                       "manaCost":  7,
-                      "level":  25,
+                      "level":  60,
                       "attackStats":  {
                                           "crush":  2,
                                           "slash":  4,
                                           "stab":  4,
                                           "archery":  0,
-                                          "magic":  44
+                                          "magic":  46
                                       },
                       "bonuses":  {
                                       "accuracy":  10,
                                       "strength":  0,
                                       "archery":  0,
-                                      "magic":  38
+                                      "magic":  36
                                   },
                       "attackRange":  9,
                       "projectileName":  "fireball"
@@ -7048,19 +7136,19 @@
                        "skill":  "magic",
                        "price":  40000,
                        "manaCost":  9,
-                       "level":  35,
+                       "level":  80,
                        "attackStats":  {
                                            "crush":  2,
                                            "slash":  4,
                                            "stab":  4,
                                            "archery":  0,
-                                           "magic":  51
+                                           "magic":  60
                                        },
                        "bonuses":  {
                                        "accuracy":  10,
                                        "strength":  0,
                                        "archery":  0,
-                                       "magic":  48
+                                       "magic":  55
                                    },
                        "attackRange":  9,
                        "projectileName":  "terror"
