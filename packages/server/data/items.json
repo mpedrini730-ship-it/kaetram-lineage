@@ -22,7 +22,8 @@
             "strength": 3,
             "archery": 0,
             "magic": 0
-        }
+        },
+        "description": "Espada Grade D para guerreiros iniciantes."
     },
     "tinsword": {
         "type": "weapon",
@@ -101,7 +102,8 @@
             "strength": 8,
             "archery": 0,
             "magic": 0
-        }
+        },
+        "description": "Espada Grade C para guerreiros em evolução."
     },
     "goldsword": {
         "type": "weapon",
@@ -209,7 +211,8 @@
             "strength": 15,
             "archery": 0,
             "magic": 0
-        }
+        },
+        "description": "Espada Grade B para guerreiros experientes."
     },
     "ibosword": {
         "type": "weapon",
@@ -317,7 +320,8 @@
             "strength": 25,
             "archery": 0,
             "magic": 0
-        }
+        },
+        "description": "Espada Grade A para guerreiros avançados."
     },
     "hellhoundfang": {
         "type": "weapon",
@@ -1114,7 +1118,8 @@
             "strength": 42,
             "archery": 0,
             "magic": -8
-        }
+        },
+        "description": "Espada Grade S para guerreiros de alto nível."
     },
     "bluelightsaber": {
         "type": "weapon",
@@ -5126,9 +5131,9 @@
     },
     "bronzeboots": {
         "type": "boots",
-        "name": "Botas de Bronze",
-        "skill": "defense",
-        "level": 5,
+        "name": "Botas de Bronze do Recruta",
+        "skill": "",
+        "level": 0,
         "price": 100,
         "attackStats": {
             "crush": 1,
@@ -5138,18 +5143,19 @@
             "magic": 0
         },
         "defenseStats": {
-            "crush": 2,
-            "slash": 2,
-            "stab": 2,
+            "crush": 3,
+            "slash": 3,
+            "stab": 3,
             "archery": 0,
             "magic": 0
         },
         "bonuses": {
             "accuracy": 1,
-            "strength": 1,
+            "strength": 2,
             "archery": 0,
-            "magic": -3
-        }
+            "magic": 0
+        },
+        "description": "Grade D - Botas simples de Guerreiro para os primeiros combates."
     },
     "ironboots": {
         "type": "boots",
@@ -5895,10 +5901,10 @@
     },
     "ringgoldberyl": {
         "type": "ring",
-        "name": "Anel de Berilo Ouro",
+        "name": "Anel do Olho de Aguia",
         "price": 3650,
-        "skill": "accuracy",
-        "level": 50,
+        "skill": "archery",
+        "level": 80,
         "attackStats": {
             "crush": 9,
             "slash": 8,
@@ -5907,18 +5913,19 @@
             "magic": 6
         },
         "defenseStats": {
-            "crush": 7,
-            "slash": 10,
-            "stab": 10,
-            "archery": 7,
-            "magic": 7
+            "crush": 9,
+            "slash": 9,
+            "stab": 9,
+            "archery": 20,
+            "magic": 4
         },
         "bonuses": {
-            "accuracy": 12,
-            "strength": 6,
-            "archery": 6,
-            "magic": 6
-        }
+            "accuracy": 13,
+            "strength": 2,
+            "archery": 16,
+            "magic": 2
+        },
+        "description": "Grade S - Anel de Arqueiro com foco em mira e dano a distancia."
     },
     "ringgoldemerald": {
         "type": "ring",
@@ -5950,10 +5957,10 @@
     },
     "ringgoldpythar": {
         "type": "ring",
-        "name": "Anel de Pythar Ouro",
+        "name": "Anel de Pythar Supremo",
         "price": 3650,
-        "skill": "defense",
-        "level": 50,
+        "skill": "strength",
+        "level": 80,
         "attackStats": {
             "crush": 11,
             "slash": 8,
@@ -5962,18 +5969,19 @@
             "magic": 6
         },
         "defenseStats": {
-            "crush": 12,
-            "slash": 12,
-            "stab": 12,
-            "archery": 10,
-            "magic": 9
-        },
-        "bonuses": {
-            "accuracy": 6,
-            "strength": 9,
+            "crush": 13,
+            "slash": 13,
+            "stab": 13,
             "archery": 6,
             "magic": 6
-        }
+        },
+        "bonuses": {
+            "accuracy": 10,
+            "strength": 16,
+            "archery": 2,
+            "magic": 2
+        },
+        "description": "Grade S - Anel de Guerreiro com grande resistência e força."
     },
     "ringgoldruby": {
         "type": "ring",
@@ -6309,10 +6317,10 @@
     },
     "pendantgoldberyl": {
         "type": "pendant",
-        "name": "Pingente de Berilo Ouro",
+        "name": "Pingente do Olho de Aguia",
         "price": 3650,
-        "skill": "accuracy",
-        "level": 50,
+        "skill": "archery",
+        "level": 80,
         "attackStats": {
             "crush": 6,
             "slash": 7,
@@ -6321,18 +6329,19 @@
             "magic": 6
         },
         "defenseStats": {
-            "crush": 4,
+            "crush": 9,
             "slash": 9,
-            "stab": 7,
-            "archery": 6,
-            "magic": 6
+            "stab": 9,
+            "archery": 20,
+            "magic": 4
         },
         "bonuses": {
-            "accuracy": 12,
-            "strength": 1,
-            "archery": 2,
+            "accuracy": 13,
+            "strength": 2,
+            "archery": 16,
             "magic": 2
-        }
+        },
+        "description": "Grade S - Pingente de Arqueiro para disparos precisos em alto nivel."
     },
     "pendantgoldemerald": {
         "type": "pendant",
@@ -6364,10 +6373,10 @@
     },
     "pendantgoldpythar": {
         "type": "pendant",
-        "name": "Pingente de Pythar Ouro",
+        "name": "Pingente de Pythar Supremo",
         "price": 3650,
-        "skill": "defense",
-        "level": 50,
+        "skill": "strength",
+        "level": 80,
         "attackStats": {
             "crush": 10,
             "slash": 7,
@@ -6376,18 +6385,19 @@
             "magic": 6
         },
         "defenseStats": {
-            "crush": 12,
-            "slash": 12,
-            "stab": 12,
-            "archery": 8,
-            "magic": 9
-        },
-        "bonuses": {
-            "accuracy": 6,
-            "strength": 8,
+            "crush": 13,
+            "slash": 13,
+            "stab": 13,
             "archery": 6,
             "magic": 6
-        }
+        },
+        "bonuses": {
+            "accuracy": 10,
+            "strength": 16,
+            "archery": 2,
+            "magic": 2
+        },
+        "description": "Grade S - Pingente de Guerreiro forjado para batalhas finais."
     },
     "pendantgoldruby": {
         "type": "pendant",
@@ -6875,7 +6885,8 @@
             "strength": 0,
             "archery": 2,
             "magic": -1
-        }
+        },
+        "description": "Arco Grade D para arqueiros iniciantes."
     },
     "bowbamboo": {
         "type": "weaponarcher",
@@ -6925,7 +6936,8 @@
             "strength": 0,
             "archery": 24,
             "magic": -6
-        }
+        },
+        "description": "Arco Grade S para arqueiros de alto nível."
     },
     "bowiceicemaybe": {
         "type": "weaponarcher",
@@ -6989,7 +7001,8 @@
             "strength": 0,
             "archery": 8,
             "magic": -3
-        }
+        },
+        "description": "Arco Grade B para arqueiros experientes."
     },
     "bowocean": {
         "type": "weaponarcher",
@@ -7025,7 +7038,8 @@
             "strength": 0,
             "archery": 4,
             "magic": -2
-        }
+        },
+        "description": "Arco Grade C para arqueiros em evolução."
     },
     "bowsky": {
         "type": "weaponarcher",
@@ -7061,7 +7075,8 @@
             "strength": 0,
             "archery": 14,
             "magic": -4
-        }
+        },
+        "description": "Arco Grade A para arqueiros avançados."
     },
     "bowswineslayer": {
         "type": "weaponarcher",
@@ -7124,7 +7139,8 @@
             "magic": 8
         },
         "attackRange": 9,
-        "projectileName": "purplebolt"
+        "projectileName": "purplebolt",
+        "description": "Cajado Grade D para magos iniciantes."
     },
     "lightningstaff": {
         "type": "weaponmagic",
@@ -7148,7 +7164,8 @@
             "magic": 14
         },
         "attackRange": 9,
-        "projectileName": "yellowlightning"
+        "projectileName": "yellowlightning",
+        "description": "Cajado Grade C criado para magos em evolução."
     },
     "naturestaff": {
         "type": "weaponmagic",
@@ -7172,7 +7189,8 @@
             "magic": 24
         },
         "attackRange": 9,
-        "projectileName": "greenbolt"
+        "projectileName": "greenbolt",
+        "description": "Cajado Grade B para magos experientes."
     },
     "firestaff": {
         "type": "weaponmagic",
@@ -7196,7 +7214,8 @@
             "magic": 36
         },
         "attackRange": 9,
-        "projectileName": "fireball"
+        "projectileName": "fireball",
+        "description": "Cajado Grade A para magos avançados."
     },
     "cursestaff": {
         "type": "weaponmagic",
@@ -7220,7 +7239,8 @@
             "magic": 55
         },
         "attackRange": 9,
-        "projectileName": "terror"
+        "projectileName": "terror",
+        "description": "Cajado Grade S para magos de alto nível."
     },
     "bluemoonstaff": {
         "type": "weapon",
@@ -7895,7 +7915,7 @@
     },
     "greenpendant": {
         "type": "pendant",
-        "name": "Pingente de Jade",
+        "name": "Pingente de Jade Arcano",
         "price": 2500,
         "attackStats": {
             "crush": 11,
@@ -7905,18 +7925,21 @@
             "magic": 7
         },
         "defenseStats": {
-            "crush": 10,
-            "slash": 10,
-            "stab": 10,
+            "crush": 1,
+            "slash": 1,
+            "stab": 1,
+            "archery": 0,
+            "magic": 5
+        },
+        "bonuses": {
+            "accuracy": 1,
+            "strength": 0,
             "archery": 0,
             "magic": 4
         },
-        "bonuses": {
-            "accuracy": 4,
-            "strength": 4,
-            "archery": 3,
-            "magic": 4
-        }
+        "description": "Grade D - Pingente de Mago com energia mágica inicial.",
+        "level": 0,
+        "skill": ""
     },
     "pearlpendant": {
         "type": "pendant",
@@ -7970,7 +7993,7 @@
     },
     "rubypendant": {
         "type": "pendant",
-        "name": "Pingente de Rubi",
+        "name": "Pingente do Caçador Iniciante",
         "price": 1500,
         "attackStats": {
             "crush": 3,
@@ -7980,18 +8003,21 @@
             "magic": 7
         },
         "defenseStats": {
-            "crush": 2,
-            "slash": 2,
-            "stab": 4,
-            "archery": 0,
-            "magic": 14
+            "crush": 1,
+            "slash": 1,
+            "stab": 1,
+            "archery": 4,
+            "magic": 0
         },
         "bonuses": {
-            "accuracy": 1,
-            "strength": 1,
-            "archery": 1,
-            "magic": 4
-        }
+            "accuracy": 3,
+            "strength": 0,
+            "archery": 4,
+            "magic": 0
+        },
+        "description": "Grade D - Pingente leve de Arqueiro para os primeiros disparos.",
+        "level": 0,
+        "skill": ""
     },
     "emeraldpendant": {
         "type": "pendant",
@@ -8023,8 +8049,24 @@
     },
     "goldring": {
         "type": "ring",
-        "name": "Anel de Ouro",
-        "price": 2250
+        "name": "Anel do Aprendiz Arcano",
+        "price": 2250,
+        "description": "Grade D - Anel simples de Mago com leve poder mágico.",
+        "level": 0,
+        "skill": "",
+        "defenseStats": {
+            "crush": 1,
+            "slash": 1,
+            "stab": 1,
+            "archery": 0,
+            "magic": 4
+        },
+        "bonuses": {
+            "accuracy": 1,
+            "strength": 0,
+            "archery": 0,
+            "magic": 3
+        }
     },
     "goldring2": {
         "type": "ring",
@@ -8033,8 +8075,24 @@
     },
     "silverring": {
         "type": "ring",
-        "name": "Anel de Silver",
-        "price": 1250
+        "name": "Anel do Caçador Iniciante",
+        "price": 1250,
+        "description": "Grade D - Anel leve de Arqueiro para melhorar mira e precisão.",
+        "level": 0,
+        "skill": "",
+        "defenseStats": {
+            "crush": 1,
+            "slash": 1,
+            "stab": 1,
+            "archery": 3,
+            "magic": 0
+        },
+        "bonuses": {
+            "accuracy": 3,
+            "strength": 0,
+            "archery": 3,
+            "magic": 0
+        }
     },
     "silverring2": {
         "type": "ring",
@@ -9582,7 +9640,8 @@
             "archery": 7,
             "magic": 0
         },
-        "projectileName": "arrow"
+        "projectileName": "arrow",
+        "description": "Flecha Grade D usada por arqueiros iniciantes."
     },
     "firearrow": {
         "type": "arrow",
@@ -9597,7 +9656,8 @@
             "archery": 12,
             "magic": 0
         },
-        "projectileName": "firearrow"
+        "projectileName": "firearrow",
+        "description": "Flecha Grade C usada por arqueiros em evolução."
     },
     "poisonarrow": {
         "type": "arrow",
@@ -9612,7 +9672,8 @@
             "archery": 18,
             "magic": 0
         },
-        "projectileName": "poisonarrow"
+        "projectileName": "poisonarrow",
+        "description": "Flecha Grade B usada por arqueiros experientes."
     },
     "lightningarrow": {
         "type": "arrow",
@@ -9641,7 +9702,8 @@
             "archery": 24,
             "magic": 0
         },
-        "projectileName": "icearrow"
+        "projectileName": "icearrow",
+        "description": "Flecha Grade A usada por arqueiros avançados."
     },
     "nisocarrow": {
         "type": "arrow",
@@ -9686,7 +9748,8 @@
             "archery": 28,
             "magic": 4
         },
-        "projectileName": "pythararrow"
+        "projectileName": "pythararrow",
+        "description": "Flecha Grade S usada por arqueiros de alto nível."
     },
     "iboarrow": {
         "type": "arrow",
