@@ -411,6 +411,22 @@
         "store": "farmshop"
     },
 
+    "initialguidenpc": {
+        "name": "Guia Inicial",
+        "text": [
+            "Bem-vindo aventureiro!",
+            "Escolha sua classe com cuidado e siga a progressao de equipamentos por Grade: D, C, B, A e S.",
+            "Para comecar, fale com o Programmer ao lado e complete a quest Primeiros Passos.",
+            "Depois, use a Loja Inicial Grade D para pegar equipamentos basicos da sua classe."
+        ]
+    },
+
+    "initialgradeshopnpc": {
+        "name": "Loja Inicial Grade D",
+        "text": ["Equipamentos basicos Grade D para iniciar sua jornada."],
+        "store": "initialgradeshop"
+    },
+
     "royalguard": {
         "name": "Royal Guard",
         "text": ["There shall be no trespassing!"]

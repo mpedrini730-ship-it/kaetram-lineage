@@ -329,5 +329,127 @@
         "refresh": 600000,
         "restricted": true,
         "currency": "farmcoin"
+    },
+
+    "initialgradeshop": {
+        "items": [
+            {
+                "key": "coppersword",
+                "count": -1,
+                "price": 120
+            },
+            {
+                "key": "copperhelmet",
+                "count": -1,
+                "price": 80
+            },
+            {
+                "key": "copperchestplate",
+                "count": -1,
+                "price": 120
+            },
+            {
+                "key": "copperlegplates",
+                "count": -1,
+                "price": 100
+            },
+            {
+                "key": "bronzeboots",
+                "count": -1,
+                "price": 80
+            },
+            {
+                "key": "coppershield",
+                "count": -1,
+                "price": 100
+            },
+            {
+                "key": "ring1",
+                "count": -1,
+                "price": 150
+            },
+            {
+                "key": "pendant1",
+                "count": -1,
+                "price": 150
+            },
+            {
+                "key": "aquastaff",
+                "count": -1,
+                "price": 120
+            },
+            {
+                "key": "wizardhatblue",
+                "count": -1,
+                "price": 80
+            },
+            {
+                "key": "bluemysticchest",
+                "count": -1,
+                "price": 120
+            },
+            {
+                "key": "goldring",
+                "count": -1,
+                "price": 150
+            },
+            {
+                "key": "greenpendant",
+                "count": -1,
+                "price": 150
+            },
+            {
+                "key": "woodenbow",
+                "count": -1,
+                "price": 120
+            },
+            {
+                "key": "leatherhelmet",
+                "count": -1,
+                "price": 80
+            },
+            {
+                "key": "leatherchest",
+                "count": -1,
+                "price": 120
+            },
+            {
+                "key": "leatherleggings",
+                "count": -1,
+                "price": 100
+            },
+            {
+                "key": "leatherboots",
+                "count": -1,
+                "price": 80
+            },
+            {
+                "key": "silverring",
+                "count": -1,
+                "price": 150
+            },
+            {
+                "key": "rubypendant",
+                "count": -1,
+                "price": 150
+            },
+            {
+                "key": "flask",
+                "count": -1,
+                "price": 25
+            },
+            {
+                "key": "manaflask",
+                "count": -1,
+                "price": 35
+            },
+            {
+                "key": "arrow",
+                "count": -1,
+                "price": 2
+            }
+        ],
+        "refresh": 600000,
+        "currency": "gold"
     }
 }
