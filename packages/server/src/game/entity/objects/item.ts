@@ -247,6 +247,11 @@ export default class Item extends Entity {
     public canEquip(player: Player): boolean {
         let requirement = this.getRequirement();
 
+        if (!this.canEquipCombatClass(player)) {
+            player.notify('Sua classe não pode equipar este tipo de arma.');
+            return false;
+        }
+
         /**
          * If the item has a skill requirement we check the existence
          * of that skill and compare the level against the requirement.
@@ -296,6 +301,64 @@ export default class Item extends Entity {
         }
 
         return true;
+    }
+
+    /**
+     * Restricts combat weapons to the player's fixed combat class while keeping
+     * tools and non-weapon equipment available to avoid breaking existing systems.
+     * @param player The player attempting to equip this item.
+     * @returns Whether or not the item is compatible with the player's class.
+     */
+
+    private canEquipCombatClass(player: Player): boolean {
+        if (!this.isCombatWeapon() || (this.isGatheringTool() && !this.hasAttackStats())) return true;
+
+        switch (player.combatClass) {
+            case 'warrior': {
+                return this.itemType === 'weapon' && this.isBasicWarriorSword();
+            }
+
+            case 'mage': {
+                return this.isMagicWeapon();
+            }
+
+            case 'archer': {
+                return this.isArcherWeapon();
+            }
+        }
+    }
+
+    /**
+     * @returns Whether or not the item is primarily used as a gathering tool.
+     */
+
+    private isGatheringTool(): boolean {
+        return this.lumberjacking > -1 || this.mining > -1 || this.fishing > -1;
+    }
+
+    private hasAttackStats(): boolean {
+        return Object.values(this.attackStats).some((value) => value > 0);
+    }
+
+    private isCombatWeapon(): boolean {
+        return this.getEquipmentType() === Modules.Equipment.Weapon;
+    }
+
+    private isBasicWarriorSword(): boolean {
+        return [
+            'coppersword',
+            'tinsword',
+            'bronzesword',
+            'ironsword',
+            'goldsword',
+            'nisocsword',
+            'cinnabarsword',
+            'pytharsword',
+            'ibosword',
+            'icesword',
+            'nightsword',
+            'sentinelsword'
+        ].includes(this.key);
     }
 
     /**
