@@ -248,7 +248,7 @@ export default class Item extends Entity {
         let requirement = this.getRequirement();
 
         if (!this.canEquipCombatClass(player)) {
-            player.notify('Sua classe não pode equipar este tipo de arma.');
+            player.notify('Sua classe não pode equipar este item.');
             return false;
         }
 
@@ -304,26 +304,29 @@ export default class Item extends Entity {
     }
 
     /**
-     * Restricts combat weapons to the player's fixed combat class while keeping
-     * tools and non-weapon equipment available to avoid breaking existing systems.
+     * Restricts official grade combat equipment to the player's fixed combat class
+     * while keeping tools and non-combat items available to avoid breaking existing systems.
      * @param player The player attempting to equip this item.
      * @returns Whether or not the item is compatible with the player's class.
      */
 
     private canEquipCombatClass(player: Player): boolean {
-        if (!this.isCombatWeapon() || (this.isGatheringTool() && !this.hasAttackStats())) return true;
+        if (!this.isClassRestrictedEquipment()) return true;
+        if (this.isGatheringTool() && !this.hasAttackStats()) return true;
 
         switch (player.combatClass) {
             case 'warrior': {
-                return this.itemType === 'weapon' && this.isBasicWarriorSword();
+                if (this.itemType === 'shield') return true;
+
+                return this.isWarriorEquipment();
             }
 
             case 'mage': {
-                return this.isMagicWeapon();
+                return this.isMageEquipment();
             }
 
             case 'archer': {
-                return this.isArcherWeapon();
+                return this.isArcherEquipment();
             }
         }
     }
@@ -342,6 +345,127 @@ export default class Item extends Entity {
 
     private isCombatWeapon(): boolean {
         return this.getEquipmentType() === Modules.Equipment.Weapon;
+    }
+
+    private isClassRestrictedEquipment(): boolean {
+        if (this.isCombatWeapon()) return true;
+        if (this.itemType === 'shield') return true;
+
+        return (
+            this.isWarriorEquipment() || this.isMageEquipment() || this.isArcherEquipment()
+        );
+    }
+
+    private isWarriorEquipment(): boolean {
+        if (this.itemType === 'weapon') return this.isBasicWarriorSword();
+
+        return [
+            'copperhelmet',
+            'copperchestplate',
+            'copperlegplates',
+            'bronzeboots',
+            'coppershield',
+            'ring1',
+            'pendant1',
+            'ironhelmet',
+            'ironchestplate',
+            'ironlegplates',
+            'ironboots',
+            'ironshield',
+            'ringbronzeruby',
+            'pendantbronzeruby',
+            'goldhelmet',
+            'goldchestplate',
+            'goldlegplates',
+            'goldboots',
+            'goldshield',
+            'ringsilverruby',
+            'pendantsilverruby',
+            'sentinelhelm',
+            'sentinelchestplate',
+            'sentinellegplates',
+            'sentinelboots',
+            'shieldofglory',
+            'ringgoldruby',
+            'pendantgoldruby',
+            'hellkeeperhelm',
+            'hellkeeperchestplate',
+            'hellkeeperlegplates',
+            'hellkeeperboots',
+            'shieldofliberty',
+            'ringgoldpythar',
+            'pendantgoldpythar'
+        ].includes(this.key);
+    }
+
+    private isMageEquipment(): boolean {
+        if (this.isCombatWeapon()) return this.isMagicWeapon();
+
+        return [
+            'wizardhatblue',
+            'bluemysticchest',
+            'goldring',
+            'greenpendant',
+            'witchhat',
+            'greenmysticchest',
+            'ringbronzesapphire',
+            'pendantbronzesapphire',
+            'darkmagehood',
+            'refinedsapphirechestplate',
+            'refinedsapphirelegplates',
+            'refinedsapphireboots',
+            'ringsilversapphire',
+            'pendantsilversapphire',
+            'crystalhood',
+            'nightchestplate',
+            'nightlegplates',
+            'nightboots',
+            'ringgoldsapphire',
+            'pendantgoldsapphire',
+            'sunshinecrystalhood',
+            'paladinchestplate',
+            'paladinlegplates',
+            'magmaboots',
+            'diamondring',
+            'emeraldpendant'
+        ].includes(this.key);
+    }
+
+    private isArcherEquipment(): boolean {
+        if (this.isCombatWeapon()) return this.isArcherWeapon();
+
+        return [
+            'leatherhelmet',
+            'leatherchest',
+            'leatherleggings',
+            'leatherboots',
+            'silverring',
+            'rubypendant',
+            'sapphirehelm',
+            'sapphirechestplate',
+            'sapphirelegplates',
+            'sapphireboots',
+            'ringbronzeemerald',
+            'pendantbronzeemerald',
+            'amethysthelm',
+            'amethystchestplate',
+            'amethystlegplates',
+            'amethystboots',
+            'ringsilveremerald',
+            'pendantsilveremerald',
+            'midnightamethysthelm',
+            'midnightamethystchestplate',
+            'midnightamethystlegplates',
+            'midnightamethystboots',
+            'ringgoldemerald',
+            'pendantgoldemerald',
+            'rubyhelm',
+            'rubychestplate',
+            'rubylegplates',
+            'rubyboots',
+            'ringgoldberyl',
+            'pendantgoldberyl'
+        ].includes(this.key);
     }
 
     private isBasicWarriorSword(): boolean {
